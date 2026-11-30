@@ -9,9 +9,13 @@ K -- the drone carries a thermometer; a frosty morning's 5 C and a warm
 day's are not the same thing -- and how much warmer than the ground round
 it, K; how much ground it covers, m², how long
 and how wide it is, m -- from its pixels and how much ground a pixel covers;
-and that last, the pixel's size, so the brain knows how blurred the rest is.
+and the pixel's size, so the brain knows how blurred the rest is. Then,
+as a close look shows it, how even its warmth is: its pixels' mean warmth
+over the ground over its warmest's. A face above a cooler jacket and
+trousers is uneven; a rock the sun has warmed, its sunlit face and its
+shaded one alike, is warm more evenly (docs/teren.md, tura 9).
 
-These six numbers, coded as lines (each a row of neurons tuned to its own
+These seven numbers, coded as lines (each a row of neurons tuned to its own
 value, as in :mod:`~wingloop.dronomucha.zmysly`), are what the fly's
 mushroom body takes in; it learns with its dopamine rule which spots are
 people (:func:`naucz`).
@@ -26,7 +30,7 @@ import numpy as np
 #: How much warmer than the ground round it a spot must be, K.
 PROG = 2.5
 #: What is measured of a spot, and each measure's lines: (least, most, lines, log scale).
-CECHY = ("temp", "nadwyzka", "pole", "dlugosc", "szerokosc", "piksel")
+CECHY = ("temp", "nadwyzka", "pole", "dlugosc", "szerokosc", "piksel", "rownosc")
 STROJENIE = {
     "temp": (-5.0, 40.0, 12, False),
     "nadwyzka": (1.0, 40.0, 10, True),
@@ -34,6 +38,7 @@ STROJENIE = {
     "dlugosc": (0.15, 8.0, 10, True),
     "szerokosc": (0.1, 4.0, 10, True),
     "piksel": (0.05, 3.0, 8, True),
+    "rownosc": (0.3, 1.0, 8, False),
 }
 
 
@@ -90,11 +95,20 @@ def plamy(widok, prog: float = PROG, powietrze: float = 0.0) -> list:
         length = max(4.0 * ev[-1], g)
         width = max(4.0 * ev[0], g)
         k = int(np.argmax(a))
+        even = float(a.mean() / a[k])
         out.append(
             Plama(
                 centre,
                 np.array(
-                    [float(temp[box][mask][k]) - powietrze, float(a[k]), area, length, width, g]
+                    [
+                        float(temp[box][mask][k]) - powietrze,
+                        float(a[k]),
+                        area,
+                        length,
+                        width,
+                        g,
+                        even,
+                    ]
                 ),
                 float(temp[box][mask][k]),
             )

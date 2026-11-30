@@ -13,6 +13,13 @@ one temperature.
 Kinds: a person lying on their back, lying on their side, sitting and
 standing; a chamois; a fox; a boulder warmed by the sun. A person may be
 partly under snow: those parts are not there for the camera.
+
+The sun warms what faces it: each part's ``temp`` is that of its top, facing
+the sky, and a part with ``slonce`` K is that much warmer for each unit of
+sunlight its surface takes in more than the top does -- the side toward the
+sun warmer, the side away from it cooler (:func:`~.kamera._wewnatrz`). Dark
+rock takes the sun in most; clothes and fur some; a face, warm with blood,
+not at all.
 """
 
 from __future__ import annotations
@@ -36,6 +43,7 @@ class Czesc:
     kolor: tuple
     temp: float
     pod_sniegiem: bool = False
+    slonce: float = 0.0
 
 
 @dataclass
@@ -49,6 +57,8 @@ class Obiekt:
     z: float
     yaw: float
     czesci: list = field(default_factory=list)
+    #: Toward the sun, a unit vector (x east, y north, z up), or None: no sun.
+    slonce: np.ndarray | None = None
 
     @property
     def czlowiek(self) -> bool:
@@ -93,12 +103,25 @@ KURTKI = (
 )
 
 
-def _kaps(a, b, r, kolor, temp):
-    return Czesc("kapsula", tuple(a), tuple(b), float(r), kolor, float(temp))
+def _kaps(a, b, r, kolor, temp, slonce=0.0):
+    return Czesc("kapsula", tuple(a), tuple(b), float(r), kolor, float(temp), slonce=slonce)
 
 
-def _elip(c, r, kolor, temp):
-    return Czesc("elipsoida", tuple(c), None, tuple(r), kolor, float(temp))
+def _elip(c, r, kolor, temp, slonce=0.0):
+    return Czesc("elipsoida", tuple(c), None, tuple(r), kolor, float(temp), slonce=slonce)
+
+
+#: How much warmer, K, clothes and fur are for each unit more of sunlight on them, on a
+#: clear day; a dark rock's is from :func:`glaz`.
+SLONCE_TKANINA = 6.0
+
+
+def nasloneczne(czesci: list, ile: float, skora=SKORA) -> list:
+    """The parts, all but bare skin warmed by the sun ``ile`` K per unit of sunlight."""
+    for c in czesci:
+        if c.kolor != skora:
+            c.slonce = float(ile)
+    return czesci
 
 
 def czlowiek(poza: str, powietrze: float, rng) -> list:
@@ -188,14 +211,24 @@ def lis(powietrze: float, rng) -> list:
     return p
 
 
+#: Of the difference sunlight makes between a boulder's faces, the share left once the rock
+#: has carried warmth round to its shaded side: a 1 m boulder's sunlit and shaded faces are
+#: some 10-20 K apart in the afternoon.
+KAMIEN_PRZEWODZI = 0.6
+
+
 def glaz(powietrze: float, pogoda: T.Pogoda, rng) -> list:
     """A boulder, 0.5-2.5 m, dark rock lit by the sun: as warm as a jacket, or warmer."""
     rx, ry = rng.uniform(0.3, 1.25), rng.uniform(0.3, 1.0)
     rz = rng.uniform(0.25, 0.8)
-    lit = rng.uniform(0.3, 1.0) * np.sin(np.deg2rad(pogoda.slonce_el) + 0.5)
+    dark = rng.uniform(0.3, 1.0)
+    lit = dark * np.sin(np.deg2rad(pogoda.slonce_el) + 0.5)
     t = powietrze - 3.0 + 25.0 * lit * (1 - 0.8 * pogoda.chmury) + rng.uniform(0, 6)
     grey = rng.uniform(0.3, 0.45)
-    return [_elip((0, 0, rz * 0.6), (rx, ry, rz), (grey, grey * 0.97, grey * 0.93), t)]
+    # Its faces toward the sun and away from it: as much again as its top takes in, less
+    # what the rock carries round to the shaded side (KAMIEN_PRZEWODZI).
+    gain = KAMIEN_PRZEWODZI * 25.0 * dark * (1 - 0.8 * pogoda.chmury)
+    return [_elip((0, 0, rz * 0.6), (rx, ry, rz), (grey, grey * 0.97, grey * 0.93), t, gain)]
 
 
 #: How many of each in a search area, and where they are put.
@@ -240,11 +273,13 @@ def uloz(t: T.Teren, pogoda: T.Pogoda, seed: int, w=500.0) -> list:
         raise RuntimeError("no place found")
 
     a = pogoda.powietrze
+    sun = pogoda.slonce() if pogoda.slonce_el > 0 else None
+    cloth = SLONCE_TKANINA * (1 - 0.8 * pogoda.chmury)
     n_people = _ile(rng, "czlowiek")
     for i in range(n_people):
         xy = place(lambda c, s: c not in (T.SKALA, T.WODA) and s < 38, near_trail=i % 2 == 0)
         poza = POZY[rng.integers(len(POZY))]
-        parts = czlowiek(poza, a, rng)
+        parts = nasloneczne(czlowiek(poza, a, rng), cloth)
         c = int(t.pole(t.pokrycie.astype(float), *xy, order=0))
         if c == T.SNIEG and poza in ("lezy", "bok") and rng.uniform() < 0.33:
             for part in parts:  # the legs, and perhaps more, under snow
@@ -253,13 +288,24 @@ def uloz(t: T.Teren, pogoda: T.Pogoda, seed: int, w=500.0) -> list:
         out.append(Obiekt("czlowiek_" + poza, *xy, 0.0, rng.uniform(-np.pi, np.pi), parts))
     for _ in range(_ile(rng, "kozica")):
         xy = place(lambda c, s: c in (T.SNIEG, T.PIARG, T.SKALA, T.TRAWA) and 20 < s < 45)
-        out.append(Obiekt("kozica", *xy, 0.0, rng.uniform(-np.pi, np.pi), kozica(a, rng)))
+        out.append(
+            Obiekt(
+                "kozica",
+                *xy,
+                0.0,
+                rng.uniform(-np.pi, np.pi),
+                nasloneczne(kozica(a, rng), cloth),
+            )
+        )
     for _ in range(_ile(rng, "lis")):
         xy = place(lambda c, s: c in (T.KOSO, T.TRAWA, T.SZLAK) and s < 30)
-        out.append(Obiekt("lis", *xy, 0.0, rng.uniform(-np.pi, np.pi), lis(a, rng)))
+        out.append(
+            Obiekt("lis", *xy, 0.0, rng.uniform(-np.pi, np.pi), nasloneczne(lis(a, rng), cloth))
+        )
     for _ in range(_ile(rng, "glaz")):
         xy = place(lambda c, s: c in (T.PIARG, T.SKALA, T.TRAWA, T.SNIEG) and s < 42)
         out.append(Obiekt("glaz", *xy, 0.0, rng.uniform(-np.pi, np.pi), glaz(a, pogoda, rng)))
     for o in out:
         o.z = float(t.wysokosc(o.x, o.y))
+        o.slonce = sun
     return out

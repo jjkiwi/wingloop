@@ -1,0 +1,109 @@
+{
+ "opis": "Tura 9: siódma cecha 'rownosc' (średnia nadwyżka plamy przez nadwyżkę najcieplejszego piksela) w świecie z nasłonecznionymi bryłami (lekcje.WERSJA 5). Bez lotów: przedział potwierdzający, próg 0, 6000 zdjęć T256s, ocena na odłożonym losowaniu, 2 okablowania. W lotach: 240 lotów T256s (samolot 60 m, tiltrotor 60 m, quad 40 m; jesień, mróz, lato, upał; 20 obszarów doliny testowej), te same lekcje i loty do nauki dla obu mózgów.",
+ "bez_lotow": {
+  "6 cech": {
+   "auc": 0.934,
+   "tpr": 0.81,
+   "fpr": 0.106,
+   "fpr_glaz": 0.154,
+   "fpr_kozica": 0.35,
+   "fpr_lis": 0.458,
+   "fpr_tlo": 0.04
+  },
+  "+ rownosc": {
+   "auc": 0.949,
+   "tpr": 0.818,
+   "fpr": 0.087,
+   "fpr_glaz": 0.044,
+   "fpr_kozica": 0.2,
+   "fpr_lis": 0.394,
+   "fpr_tlo": 0.048
+  },
+  "+ ku_sloncu": {
+   "auc": 0.926,
+   "tpr": 0.753,
+   "fpr": 0.102,
+   "fpr_glaz": 0.16,
+   "fpr_kozica": 0.247,
+   "fpr_lis": 0.388,
+   "fpr_tlo": 0.051
+  },
+  "8 cech": {
+   "auc": 0.932,
+   "tpr": 0.748,
+   "fpr": 0.092,
+   "fpr_glaz": 0.07,
+   "fpr_kozica": 0.249,
+   "fpr_lis": 0.357,
+   "fpr_tlo": 0.05
+  }
+ },
+ "w_lotach": {
+  "6 cech": {
+   "znalezieni": 143,
+   "falszywe": 67,
+   "rodzaje": {
+    "glaz": 49,
+    "tlo": 11,
+    "kozica": 5,
+    "lis": 2
+   },
+   "precyzja": 0.68,
+   "pokrycie": 0.649
+  },
+  "7 cech": {
+   "znalezieni": 137,
+   "falszywe": 36,
+   "rodzaje": {
+    "glaz": 21,
+    "tlo": 10,
+    "kozica": 4,
+    "lis": 1
+   },
+   "precyzja": 0.79,
+   "pokrycie": 0.629
+  },
+  "roznica_95": {
+   "znalezieni": [
+    -24,
+    12
+   ],
+   "falszywe": [
+    -50,
+    -14
+   ]
+  },
+  "dni_zmiana": {
+   "jesien": {
+    "znalezieni": 7,
+    "falszywe": -14
+   },
+   "mroz": {
+    "znalezieni": 9,
+    "falszywe": -2
+   },
+   "lato": {
+    "znalezieni": -13,
+    "falszywe": -8
+   },
+   "upal": {
+    "znalezieni": -9,
+    "falszywe": -7
+   }
+  },
+  "platformy_zmiana": {
+   "samolot": {
+    "znalezieni": -6,
+    "falszywe": -13
+   },
+   "vtol": {
+    "znalezieni": -3,
+    "falszywe": -14
+   },
+   "quad": {
+    "znalezieni": 3,
+    "falszywe": -4
+   }
+  }
+ }
+}

@@ -76,6 +76,10 @@ def _wewnatrz(obj: O.Obiekt, px, py, skad=None):
     ground): someone standing straight below is a head and shoulders, 20 m
     to the side a body lying outward. Each capsule's two ends and each
     ellipsoid's middle are moved so. ``skad`` None: seen from straight above.
+
+    A part the sun warms (``slonce``) is warmer where its surface faces the
+    sun more than its top does, cooler where less (:mod:`.obiekty`): the
+    surface is taken where the part is seen, its slope from the part's shape.
     """
     c, s = np.cos(obj.yaw), np.sin(obj.yaw)
     lx = c * (px - obj.x) + s * (py - obj.y)
@@ -94,6 +98,10 @@ def _wewnatrz(obj: O.Obiekt, px, py, skad=None):
         k = q[2] / max(height - q[2], 0.5)
         return q[0] + (q[0] - cam[0]) * k, q[1] + (q[1] - cam[1]) * k
 
+    sun = None
+    if obj.slonce is not None:
+        sx, sy, sz = obj.slonce
+        sun = (c * sx + s * sy, -s * sx + c * sy, sz)
     temp = np.full(px.shape, np.nan)
     top = np.full(px.shape, -np.inf)
     for part in obj.czesci:
@@ -105,14 +113,27 @@ def _wewnatrz(obj: O.Obiekt, px, py, skad=None):
             f = np.clip(
                 ((lx - ax) * abx + (ly - ay) * aby) / max(abx * abx + aby * aby, 1e-9), 0, 1
             )
-            inside = np.hypot(lx - ax - f * abx, ly - ay - f * aby) < part.r
+            dx, dy = lx - ax - f * abx, ly - ay - f * aby
+            inside = np.hypot(dx, dy) < part.r
             z = max(part.a[2], part.b[2]) + part.r
+            nx, ny = dx / part.r, dy / part.r
+            nz = np.sqrt(np.clip(1.0 - nx * nx - ny * ny, 0.0, 1.0))
         else:
             (cx, cy), cz, (rx, ry, rz) = seen(part.a), part.a[2], part.r
-            inside = ((lx - cx) / rx) ** 2 + ((ly - cy) / ry) ** 2 < 1.0
+            u, v = (lx - cx) / rx, (ly - cy) / ry
+            inside = u * u + v * v < 1.0
             z = cz + rz
+            nx, ny = u / rx, v / ry
+            nz = np.sqrt(np.clip(1.0 - u * u - v * v, 0.0, 1.0)) / rz
+            norm = np.sqrt(nx * nx + ny * ny + nz * nz) + 1e-12
+            nx, ny, nz = nx / norm, ny / norm, nz / norm
         win = inside & (z > top)
-        temp[win], top[win] = part.temp, z
+        if sun is not None and part.slonce:
+            light = np.maximum(nx * sun[0] + ny * sun[1] + nz * sun[2], 0.0)
+            temp[win] = part.temp + part.slonce * (light[win] - max(sun[2], 0.0))
+        else:
+            temp[win] = part.temp
+        top[win] = z
     return temp
 
 

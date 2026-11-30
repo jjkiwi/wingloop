@@ -38,7 +38,7 @@ ZIARNO = 1000
 DOLINY = (1, 2, 3)
 #: Raised whenever the ground, the objects, the camera or the measures change what a
 #: lesson holds: kept lessons of another version are flown again.
-WERSJA = 4
+WERSJA = 5
 #: How many pictures the lessons are: with days from frost to heat, 1500 held too few
 #: people for the hot ones (docs/teren.md).
 UJECIA = 3000

@@ -116,6 +116,41 @@ def test_a_boulder_looked_at_from_low_down_is_one_warm_spot(dolina):
     assert len(spots) == 1 and spots[0].cechy[2] > 0.7 * np.pi * 1.2 * 1.0
 
 
+def test_the_sun_warms_a_boulders_face_toward_it_more_than_its_far_one():
+    """Seen from straight above, the half of a sunlit boulder toward the sun is warmer."""
+    pg = T.DNI["lato"]
+    rock = O.Obiekt(
+        "glaz", 0.0, 0.0, 0.0, 0.3, O.glaz(pg.powietrze, pg, np.random.default_rng(1))
+    )
+    sun = pg.slonce()[:2] / np.hypot(*pg.slonce()[:2])
+    rock.slonce = pg.slonce()
+    lit = K._wewnatrz(rock, 0.5 * sun[:1], 0.5 * sun[1:])
+    shade = K._wewnatrz(rock, -0.5 * sun[:1], -0.5 * sun[1:])
+    assert lit[0] > shade[0] + 2.0
+    rock.slonce = None  # no sun: warm all over alike
+    assert K._wewnatrz(rock, 0.5 * sun[:1], 0.5 * sun[1:]) == pytest.approx(
+        K._wewnatrz(rock, -0.5 * sun[:1], -0.5 * sun[1:])
+    )
+
+
+def test_from_close_a_person_is_warm_less_evenly_than_a_boulder(dolina):
+    """A face above a cooler jacket: the person's mean warmth is less of their warmest."""
+    t, _, temp = dolina
+    pg = T.Pogoda()
+    rng = np.random.default_rng(2)
+    person = O.Obiekt(
+        "czlowiek_lezy", 40.0, 300.0, 0.0, 0.5, O.czlowiek("lezy", pg.powietrze, rng)
+    )
+    rock = O.Obiekt("glaz", 0.0, 250.0, 0.0, 0.3, O.glaz(pg.powietrze, pg, rng))
+    even = []
+    for o in (person, rock):
+        o.z, o.slonce = float(t.wysokosc(o.x, o.y)), pg.slonce()
+        v = K.zdjecie(t, temp, [o], KAMERY["t256s"], (o.x, o.y, o.z + 15.0), 0.0, rng=rng)
+        spots = [s for s in W.plamy(v) if np.hypot(*(s.gdzie[:2] - (o.x, o.y))) < 2.0]
+        even.append(max(spots, key=lambda s: s.cechy[2]).cechy[6])
+    assert even[0] < even[1]
+
+
 def test_as_many_of_each_kind_as_the_table_says():
     rng = np.random.default_rng(0)
     for kind, (least, most) in O.SKLAD.items():
@@ -273,6 +308,7 @@ def test_the_close_looks_have_their_own_compartment_taught_on_them_alone():
                 rng.uniform(0.8, 1.2, n) * size * 1.5,
                 rng.uniform(0.8, 1.2, n) * size * 0.5,
                 np.full(n, pixel),
+                rng.uniform(0.4, 1.0, n),
             ]
         )
 
@@ -301,6 +337,7 @@ def test_the_drones_own_flights_teach_only_the_compartment_that_confirms():
                 rng.uniform(0.8, 1.2, n) * size * 1.5,
                 rng.uniform(0.8, 1.2, n) * size * 0.5,
                 np.full(n, pixel),
+                rng.uniform(0.4, 1.0, n),
             ]
         )
 
@@ -359,7 +396,12 @@ def test_second_round_flies_other_areas_after_the_first(tmp_path, monkeypatch):
     def one(name, seed, doliny=L.DOLINY, runda=1):
         flown.append((seed, runda))
         kinds = np.array(["czlowiek", "glaz"])
-        return np.full((2, len(W.CECHY)), float(seed)), kinds == "czlowiek", kinds, np.ones(2, bool)
+        return (
+            np.full((2, len(W.CECHY)), float(seed)),
+            kinds == "czlowiek",
+            kinds,
+            np.ones(2, bool),
+        )
 
     monkeypatch.setattr(L, "_lot", one)
     cam = KAMERY["mlx90640_55"]

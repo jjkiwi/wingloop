@@ -69,6 +69,18 @@ kamery.
 **Kozica** w zimowej sierści: powietrze + 6–10 K. **Lis:** mały i ciepły.
 **Głaz:** 0,5–2,5 m, ciemna skała nagrzana słońcem.
 
+**Słońce na bryłach** (od tury 9). Temperatura części to temperatura jej
+wierzchu. Strona zwrócona do słońca jest cieplejsza, a odwrócona chłodniejsza,
+proporcjonalnie do tego, ile światła pada na powierzchnię (Lambert):
+- głaz: do około 15 K na jednostkę światła w czyste popołudnie; skała
+  przewodzi część ciepła na stronę cienia (`obiekty.KAMIEN_PRZEWODZI`);
+- ubrania i sierść: 6 K (`obiekty.SLONCE_TKANINA`);
+- twarz: wcale, bo grzeje ją krew;
+- w chmurach mniej (o 80% przy pełnym zachmurzeniu).
+
+Wcześniej głaz był w całości jednej temperatury. Przez to cecha „równość
+ciepła” (tura 9) miałaby zbyt łatwe zadanie.
+
 ## Kamera i dalmierz
 
 Piksel kamery z wysokości obejmuje kawałek ziemi. Jego wartość to średnia
@@ -575,6 +587,71 @@ przy niej. Wniosek jest ten sam co w turze 5: brakuje cechy, która odróżnia
 głaz od człowieka, a nie lepszej reguły uczenia. Surowe wyniki są w
 `docs/teren_pomiary_metody.json`.
 
+## Nauka: równość ciepła (listopad 2026, tura 9)
+
+Tury 5 i 8 pokazały, że z bliska brakuje cechy, która odróżnia nagrzany głaz
+od człowieka. Sześć cech mówi, jak ciepła i jak duża jest plama, ale nic o
+tym, co jest w środku. Z bliska widać to wyraźnie. Twarz jest
+najcieplejszym punktem nad chłodniejszą kurtką, a spodnie i buty są jeszcze
+chłodniejsze. Głaz grzeje się całą bryłą: strona do słońca jest cieplejsza,
+ale ciepło rozkłada się łagodnie.
+
+**Siódma cecha, `rownosc`:** średnia nadwyżka pikseli plamy nad tłem przez
+nadwyżkę najcieplejszego piksela (`wykrywanie.plamy`). Z daleka plama ma
+1–3 piksele i cecha jest bliska 1, więc mózg uczy się, że liczy się dopiero
+z bliska.
+
+**Najpierw fizyka.** Żeby cecha nie korzystała z uproszczenia symulatora,
+głaz dostał stronę słoneczną i cienistą, a ubrania i sierść słabsze
+nasłonecznienie (patrz „Słońce na bryłach”). Wszystkie lekcje i loty do
+nauki zostały nagrane od nowa (`lekcje.WERSJA = 5`).
+
+**Druga sprawdzona cecha** to miejsce najcieplejszej części względem słońca:
+dron zna kierunek słońca z czasu i pozycji. U głazu najcieplejsze miejsce
+leży od strony słońca (mediana 0,28 połowy długości), u człowieka nie
+(mediana 0). Mimo to bez lotów obniżała odsetek uznanych ludzi z 81% do 75%.
+Nie weszła do mózgu.
+
+**Bez lotów.** 6000 zdjęć T256s w nowym świecie, 3597 plam z bliska, ocena
+na zdjęciach z czwartego, odłożonego losowania i dwa okablowania. Przedział
+potwierdzający, próg 0:
+
+| cechy | AUC | ludzie | głazy | kozice | lisy |
+| --- | --- | --- | --- | --- | --- |
+| 6 cech | 0,934 | 81% | 15% | 35% | 46% |
+| + równość ciepła | 0,949 | 82% | 4% | 20% | 39% |
+| + strona słońca | 0,926 | 75% | 16% | 25% | 39% |
+| obie | 0,932 | 75% | 7% | 25% | 36% |
+
+**W lotach**, 240 lotów na tych samych 20 obszarach doliny testowej co w
+turze 7, w nowym świecie. Oba mózgi uczyły się na tych samych lekcjach i
+lotach do nauki; mózg z 6 cechami pomija siódmą kolumnę:
+
+| dzień | znalezieni, 6 → 7 cech | fałszywe alarmy |
+| --- | --- | --- |
+| jesień | +7 | −14 |
+| mróz | +9 | −2 |
+| lato | −13 | −8 |
+| upał | −9 | −7 |
+| **razem** | **143 → 137** | **67 → 36** |
+
+Fałszywych alarmów jest prawie o połowę mniej (95% przedział: od 14 do 50
+mniej), głazów 49 → 21. Zgłoszenie jest człowiekiem w 79% przypadków zamiast
+68%. Znalezionych jest o 6 mniej, ale to w granicach przypadku (od 24 mniej
+do 12 więcej). Pokrycie spadło z 65% do 63%, a żaden lot nie skończył się
+rozbiciem.
+
+W chłodne dni zysk jest po obu stronach. W ciepłe znalezionych ubywa: twarz
+jest tam ledwie cieplejsza od kurtki nagrzanej słońcem, więc człowiek też
+wygląda równo.
+
+Nowy świat jest trudniejszy: mózg z 6 cechami znajduje w nim 143 ludzi
+zamiast 161 w turze 7. Głazy w cieniu i nasłonecznione ubrania zacierają
+różnice. Liczb z tury 7 nie można więc wprost porównać z tymi.
+
+Mózg zostaje z równością ciepła. Surowe wyniki są w
+`docs/teren_pomiary_rownosc.json`.
+
 ## Filmy
 
 - **Z widoku trzeciej osoby** (`film.film`): samolot z tyłu nad doliną.
@@ -600,8 +677,11 @@ głaz od człowieka, a nie lepszej reguły uczenia. Surowe wyniki są w
   kamerę 384, i ile pokrycia to kosztuje.
 - Wariant z wyczuciem dnia (84% zgłoszeń to ludzie, 138 znalezionych) jako
   tryb do wyboru, gdy operator ma mało czasu na fałszywe alarmy.
-- Trzecia runda lotów (`RUNDY = 3`): po rundzie 2 zysk był już mały, więc
-  raczej nie warto bez nowej cechy na głazy.
+- Trzecia runda lotów (`RUNDY = 3`): teraz, z cechą na głazy (tura 9), może
+  znowu coś dać.
+- Ciepłe dni z równością ciepła tracą znalezionych. Sprawdzić cechę z
+  jedną z dwóch najcieplejszych części (twarz i ręce nad kurtką) zamiast
+  średniej.
 - Operator zamiast odrzucania: kandydaci odrzuceni z bliska albo
   nieobejrzani idą do człowieka z obrazem (`operator.py` już to umie w
   arenie).
