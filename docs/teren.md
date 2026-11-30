@@ -529,6 +529,52 @@ dalej wygląda jak człowiek: tego sześć cech nie rozróżnia (tura 5).
   około 2 m), więc runda 2 nic mu nie daje;
 - surowe wyniki: `docs/teren_pomiary_runda2.json`.
 
+## Nauka: dopamina w obie strony (listopad 2026, tura 8, wynik negatywny)
+
+W muszce dopamina nie tylko osłabia synapsy KC → MBON. Przez różne
+receptory (DopR1, DopR2) potrafi je też wzmacniać (Handler i in., Cell
+2019). Prace o uczeniu ciągłym na rzadkim kodzie KC (np. Fly-CL) używają
+też odczytu liniowego, czyli regresji grzbietowej. Tura 8 sprawdzała, czy
+któraś z tych reguł pomoże przedziałowi potwierdzającemu.
+
+**Bez lotów.** 10 podziałów lotów do nauki (T256s). Liczono ludzi uznanych
+przy tym samym odsetku uznanych nie-ludzi co obecna reguła:
+
+| reguła | AUC | ludzie uznani |
+| --- | --- | --- |
+| obecna (tylko osłabianie, błąd przewidywania) | 0,941 | 86,6% |
+| dopamina w obie strony (reguła delta, wagi ze znakiem) | 0,976 | 91,6% |
+| odczyt grzbietowy (ridge) | 0,974 | 91,7% |
+| wyrównana aktywność KC + obecna reguła | 0,940 | 81,6% |
+| konsolidacja bramkowana przypomnieniem | 0,946 | 86,2% |
+| granica: gradient boosting na 6 cechach | 0,985 | 95,7% |
+
+Reguła delta i ridge dają około 5 punktów więcej ludzi bez lotów, ale łatwiej
+uznają głazy.
+
+**W lotach** z regułą delta, 480 lotów na tych samych 20 obszarach co w turze 7:
+
+| | znalezieni | fałszywe alarmy | w tym głazy | zgłoszenie to człowiek |
+| --- | --- | --- | --- | --- |
+| tura 7 | 161 | 71 | 57 | 69% |
+| delta, próg 0 | 187 | 196 | 168 | 49% |
+| delta, próg skalibrowany | 177 | 192 | 167 | 48% |
+
+W drugiej próbie próg dobrano na odłożonej 1/3 lotów rundy 2, w dolinach
+do nauki. Ustawiono go tak, żeby nowa reguła myliła się tam tyle samo co
+obecna. Tam dała 96,3% ludzi zamiast 88,2% przy 6,8% uznanych nie-ludzi.
+
+W dolinie testowej ta kalibracja prawie nic nie zmieniła: przybyło 121
+fałszywych alarmów (95% przedział: od 92 do 152), a tylko 16 znalezionych
+(od 4 do 28). Najgorzej było w upale (+70 fałszywych) i latem (+42).
+
+Reguła delta rysuje ostrzejszą granicę w dolinach do nauki, ale nagrzane
+głazy doliny testowej lądują po stronie ludzi. Obecna reguła tylko osłabia
+wagi, więc jej granica jest tępsza i lepiej znosi zmianę doliny. Mózg zostaje
+przy niej. Wniosek jest ten sam co w turze 5: brakuje cechy, która odróżnia
+głaz od człowieka, a nie lepszej reguły uczenia. Surowe wyniki są w
+`docs/teren_pomiary_metody.json`.
+
 ## Filmy
 
 - **Z widoku trzeciej osoby** (`film.film`): samolot z tyłu nad doliną.
