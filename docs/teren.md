@@ -652,6 +652,67 @@ różnice. Liczb z tury 7 nie można więc wprost porównać z tymi.
 Mózg zostaje z równością ciepła. Surowe wyniki są w
 `docs/teren_pomiary_rownosc.json`.
 
+## Nauka: wnętrze plamy i trzecia runda (grudzień 2026, tura 10, wynik negatywny)
+
+Po turze 9 w ciepłe dni mózg tracił znalezionych. Sprawdzone były dwie drogi:
+ósma cecha o tym, co jest w środku plamy, i trzecia runda lotów do nauki.
+Żadna nie weszła do mózgu.
+
+**Cztery kandydatki na ósmą cechę.** Człowiek to części o różnej
+temperaturze, głaz to gładkie przejście od strony słonecznej do cienia.
+Cechy mierzyły to na cztery sposoby, każda względem najcieplejszego piksela:
+
+- **szorstkość:** średni skok między sąsiednimi pikselami plamy;
+- **reszta:** to, czego nie oddaje gładka, kwadratowa powierzchnia
+  dopasowana do plamy;
+- **rdzeń:** udział pikseli cieplejszych niż 0,7 najcieplejszego;
+- **drugie miejsce:** najcieplejszy piksel dalej niż 2 piksele od
+  najcieplejszego.
+
+Same rozkłady wyglądały obiecująco. U głazu „drugie miejsce” ma medianę
+0,95, u człowieka 0,35 w zimne dni i 0,6 w ciepłe. Bez lotów (te same
+założenia co w turze 9; „ciepło” to powietrze powyżej 12 °C) każda cecha
+jednak pogorszyła wynik:
+
+| cechy | AUC | ludzie | w ciepłe dni | głazy | kozice | lisy |
+| --- | --- | --- | --- | --- | --- | --- |
+| 7 cech | 0,949 | 82% | 75% | 4% | 20% | 39% |
+| + szorstkość | 0,945 | 79% | 77% | 7% | 25% | 41% |
+| + reszta | 0,936 | 77% | 77% | 7% | 21% | 41% |
+| + rdzeń | 0,943 | 80% | 72% | 7% | 21% | 41% |
+| + drugie miejsce | 0,945 | 79% | 71% | 9% | 17% | 42% |
+
+Wiele plam ludzi z bliska to tylko kilka pikseli: sama twarz albo twarz i
+kawałek kurtki. Taka plama nie ma drugiego miejsca, chropowatości ani
+reszty. Wygląda wtedy jak lis, a mózg uczy się, że brak struktury to „nie
+człowiek”. Szorstkość i reszta trochę pomagają w ciepłe dni, ale kosztują
+więcej, niż dają w zimne.
+
+**Trzecia runda lotów** (`RUNDY = 3`). Mózg z siedmioma cechami i dwiema
+rundami przelatuje 90 nowych poszukiwań nad dolinami do nauki, a przedział
+potwierdzający uczy się też na nich. W lotach mózg z trzema rundami
+porównano z mózgiem z dwiema: najpierw na tych samych 240 lotach co w turze
+9, potem na 240 lotach nad 20 kolejnymi obszarami doliny testowej:
+
+| loty | znalezieni, 2 → 3 rundy | fałszywe alarmy | głazy | goła ziemia |
+| --- | --- | --- | --- | --- |
+| obszary 0–19 | 137 → 136 | 36 → 28 | 21 → 20 | 10 → 4 |
+| obszary 20–39 | 119 → 116 | 24 → 22 | 11 → 15 | 6 → 1 |
+| **razem, 480 lotów** | **256 → 252** | **60 → 50** | **32 → 35** | **16 → 5** |
+
+Na pierwszych 240 lotach fałszywych alarmów było o 8 mniej, na kolejnych
+240 już tylko o 2. Razem to 10 mniej (95% przedział: od 23 mniej do 3
+więcej), a znalezionych 4 mniej (od 13 mniej do 6 więcej). Precyzja wzrosła
+z 81% do 83%.
+
+Trzecia runda uczy przede wszystkim gołej ziemi (16 → 5). Głazów nie
+ubywa, choć w jej lotach mózg obejrzał z bliska 709 głazów. Po dwóch rundach
+przedział potwierdzający zna ich już prawie 1500 i kolejne nie wnoszą nic
+nowego. Głazy, które wciąż przechodzą, wyglądają z bliska jak człowiek
+także w siedmiu cechach. Zysk mieści się w granicach przypadku, a dla każdej
+kamery to kolejne 90 lotów do nauki. Zostają dwie rundy. Surowe wyniki są w
+`docs/teren_pomiary_runda3.json`.
+
 ## Filmy
 
 - **Z widoku trzeciej osoby** (`film.film`): samolot z tyłu nad doliną.
@@ -677,11 +738,10 @@ Mózg zostaje z równością ciepła. Surowe wyniki są w
   kamerę 384, i ile pokrycia to kosztuje.
 - Wariant z wyczuciem dnia (84% zgłoszeń to ludzie, 138 znalezionych) jako
   tryb do wyboru, gdy operator ma mało czasu na fałszywe alarmy.
-- Trzecia runda lotów (`RUNDY = 3`): teraz, z cechą na głazy (tura 9), może
-  znowu coś dać.
-- Ciepłe dni z równością ciepła tracą znalezionych. Sprawdzić cechę z
-  jedną z dwóch najcieplejszych części (twarz i ręce nad kurtką) zamiast
-  średniej.
+- Ciepłe dni z równością ciepła tracą znalezionych, a cechy o wnętrzu
+  plamy nie pomagają (tura 10): plama człowieka z bliska ma za mało
+  pikseli. Zamiast nowej cechy obniżyć potwierdzanie w ciepłe dni (więcej
+  pikseli na człowieka) albo potwierdzać kamerą 384.
 - Operator zamiast odrzucania: kandydaci odrzuceni z bliska albo
   nieobejrzani idą do człowieka z obrazem (`operator.py` już to umie w
   arenie).
