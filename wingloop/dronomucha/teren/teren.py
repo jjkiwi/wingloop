@@ -41,17 +41,38 @@ KOLORY = (
 
 @dataclass(frozen=True)
 class Pogoda:
-    """The day: the air (C), the sun's bearing from north and height (degrees), cloud (0-1)."""
+    """The day: the air (C), the sun's bearing from north and height (degrees), cloud (0-1).
+
+    ``pamiec``: how much of the warmth the noon sun (due south, ``poludnie_el`` degrees up)
+    gave the ground and the rock they still hold -- after a sunny day, about half at
+    sunset and a fifth at midnight; 0 by day, when what warms them is the sun of the hour.
+    """
 
     powietrze: float = -2.0
     slonce_az: float = 155.0
     slonce_el: float = 25.0
     chmury: float = 0.1
+    pamiec: float = 0.0
+    poludnie_el: float = 62.0
 
     def slonce(self) -> np.ndarray:
         """A unit vector toward the sun."""
-        az, el = np.deg2rad(self.slonce_az), np.deg2rad(self.slonce_el)
-        return np.array([np.sin(az) * np.cos(el), np.cos(az) * np.cos(el), np.sin(el)])
+        return _ku(self.slonce_az, self.slonce_el)
+
+    def poludnie(self) -> np.ndarray:
+        """A unit vector toward where the sun stood at noon."""
+        return _ku(180.0, self.poludnie_el)
+
+
+def _ku(az: float, el: float) -> np.ndarray:
+    """A unit vector toward bearing ``az`` from north and ``el`` up, degrees."""
+    az, el = np.deg2rad(az), np.deg2rad(el)
+    return np.array([np.sin(az) * np.cos(el), np.cos(az) * np.cos(el), np.sin(el)])
+
+
+#: How much colder than by day, K, ground and rock become under a clear night sky, giving
+#: their warmth to it; under cloud, less.
+WYPROMIENIOWANIE = 3.0
 
 
 #: Days to search on. The lessons are flown on days drawn between a frost and a hot
@@ -70,6 +91,16 @@ DNI = {
     "upal": Pogoda(powietrze=27.0, slonce_az=210.0, slonce_el=60.0, chmury=0.0),
     "lato_rano": Pogoda(powietrze=9.0, slonce_az=75.0, slonce_el=9.0, chmury=0.1),
     "upal_rano": Pogoda(powietrze=17.0, slonce_az=70.0, slonce_el=9.0, chmury=0.0),
+    # The same summer days in the evening, the sun low in the west-north-west and the
+    # ground still warm from the afternoon, and at midnight (docs/teren.md, tura 12).
+    "lato_wieczor": Pogoda(
+        powietrze=18.0, slonce_az=290.0, slonce_el=6.0, chmury=0.1, pamiec=0.5
+    ),
+    "upal_wieczor": Pogoda(
+        powietrze=24.0, slonce_az=295.0, slonce_el=6.0, chmury=0.0, pamiec=0.5
+    ),
+    "lato_noc": Pogoda(powietrze=11.0, slonce_az=0.0, slonce_el=-15.0, chmury=0.1, pamiec=0.2),
+    "upal_noc": Pogoda(powietrze=19.0, slonce_az=0.0, slonce_el=-15.0, chmury=0.0, pamiec=0.2),
 }
 
 
@@ -248,10 +279,18 @@ class Teren:
         """How warm each cell's surface is, C, on this day.
 
         Lit by the sun as its normal faces it (no cast shadows), dulled by
-        cloud; snow cannot be warmer than 0 C; a texture of half a kelvin.
+        cloud; snow cannot be warmer than 0 C; a texture of half a kelvin. After
+        sunset, what the noon sun gave each cell is still held as
+        :attr:`Pogoda.pamiec` of it, and every surface but a tarn's gives
+        :data:`WYPROMIENIOWANIE` to the night sky.
         """
         rng = np.random.default_rng(seed + 17)
-        lit = np.clip(self.normalne() @ pogoda.slonce(), 0.0, 1.0) * (1 - 0.8 * pogoda.chmury)
+        up = pogoda.slonce_el > 0
+        nrm = self.normalne()
+        lit = np.clip(nrm @ pogoda.slonce(), 0.0, 1.0) if up else np.zeros(nrm.shape[:-1])
+        if pogoda.pamiec:
+            lit = lit + pogoda.pamiec * np.clip(nrm @ pogoda.poludnie(), 0.0, 1.0)
+        lit = lit * (1 - 0.8 * pogoda.chmury)
         a = pogoda.powietrze
         t = np.select(
             [
@@ -272,6 +311,8 @@ class Teren:
             ],
             default=a + 6.0 * lit,
         )
+        if not up:
+            t = np.where(self.pokrycie == WODA, t, t - WYPROMIENIOWANIE * (1 - pogoda.chmury))
         return t + 0.5 * _szum(self.n, rng, skale=(40, 16, 6), amp=(0.4, 0.4, 0.2))
 
 

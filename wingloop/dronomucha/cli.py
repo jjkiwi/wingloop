@@ -57,7 +57,7 @@ def main(argv=None) -> None:
     s.add_argument(
         "--dzien",
         default="jesien",
-        help="the day: jesien, mroz, lato, upal, lato_rano, upal_rano (summer dawn)",
+        help="the day: jesien, mroz, lato, upal; lato_ and upal_ rano (dawn), wieczor, noc",
     )
     for s in (sub.choices["szukaj"], sub.choices["film"]):
         g = s.add_argument_group("dodatki do mózgu muchy")

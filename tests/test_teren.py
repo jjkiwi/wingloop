@@ -167,6 +167,23 @@ def test_at_summer_dawn_a_person_stands_out_from_the_ground_more_than_at_noon(do
     assert above[1] > above[0] + 3.0
 
 
+def test_at_night_ground_and_rock_give_their_warmth_to_the_sky(dolina):
+    """At summer midnight the ground is colder than the air and a boulder no warmer than it;
+    in the evening the rock still holds the afternoon, warmer than at midnight."""
+    t = dolina[0]
+    night, evening = T.DNI["lato_noc"], T.DNI["lato_wieczor"]
+    grass = t.pokrycie == T.TRAWA
+    assert np.median(t.temperatura(night)[grass]) < night.powietrze - 1.0
+
+    def rock(pg):
+        rng = np.random.default_rng(4)
+        return np.median(
+            [O.glaz(pg.powietrze, pg, rng)[0].temp - pg.powietrze for _ in range(200)]
+        )
+
+    assert rock(night) < 2.0 < 10.0 < rock(evening)
+
+
 def test_as_many_of_each_kind_as_the_table_says():
     rng = np.random.default_rng(0)
     for kind, (least, most) in O.SKLAD.items():

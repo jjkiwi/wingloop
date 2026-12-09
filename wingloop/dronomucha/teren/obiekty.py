@@ -218,12 +218,21 @@ KAMIEN_PRZEWODZI = 0.6
 
 
 def glaz(powietrze: float, pogoda: T.Pogoda, rng) -> list:
-    """A boulder, 0.5-2.5 m, dark rock lit by the sun: as warm as a jacket, or warmer."""
+    """A boulder, 0.5-2.5 m, dark rock lit by the sun: as warm as a jacket, or warmer.
+
+    By day it takes in the sun of the hour, half an hour behind it; after sunset it holds
+    :attr:`~.teren.Pogoda.pamiec` of what the noon sun gave it and gives warmth to the
+    night sky, as the ground does (:meth:`~.teren.Teren.temperatura`)."""
     rx, ry = rng.uniform(0.3, 1.25), rng.uniform(0.3, 1.0)
     rz = rng.uniform(0.25, 0.8)
     dark = rng.uniform(0.3, 1.0)
-    lit = dark * np.sin(np.deg2rad(pogoda.slonce_el) + 0.5)
+    up = pogoda.slonce_el > 0
+    lit = dark * np.sin(np.deg2rad(pogoda.slonce_el) + 0.5) if up else 0.0
+    if pogoda.pamiec:
+        lit += pogoda.pamiec * dark * np.sin(np.deg2rad(pogoda.poludnie_el) + 0.5)
     t = powietrze - 3.0 + 25.0 * lit * (1 - 0.8 * pogoda.chmury) + rng.uniform(0, 6)
+    if not up:
+        t -= T.WYPROMIENIOWANIE * (1 - pogoda.chmury)
     grey = rng.uniform(0.3, 0.45)
     # Its faces toward the sun and away from it: as much again as its top takes in, less
     # what the rock carries round to the shaded side (KAMIEN_PRZEWODZI).
