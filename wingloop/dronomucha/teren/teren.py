@@ -57,12 +57,19 @@ class Pogoda:
 #: Days to search on. The lessons are flown on days drawn between a frost and a hot
 #: afternoon (:func:`~.lekcje.pogoda_lekcji`): ``jesien``, ``mroz`` and ``lato`` lie
 #: among them, ``upal`` -- 27 C and the sun high, the rock far warmer than a person --
-#: beyond them.
+#: beyond them. ``lato_rano`` and ``upal_rano`` are the same summer days at dawn, the sun
+#: just up in the east-north-east. At midday a person's face and jacket are barely warmer
+#: than the sunlit ground and look like a chamois from close: of 105 people the brain
+#: found 14 and 5, at dawn 48 and 43 (docs/teren.md, tura 11). The rock here stays as
+#: warm as in the afternoon -- in truth it is coldest at dawn -- so the false alarms at
+#: dawn are if anything too many.
 DNI = {
     "jesien": Pogoda(),
     "mroz": Pogoda(powietrze=-10.0, slonce_az=165.0, slonce_el=14.0, chmury=0.85),
     "lato": Pogoda(powietrze=16.0, slonce_az=200.0, slonce_el=55.0, chmury=0.1),
     "upal": Pogoda(powietrze=27.0, slonce_az=210.0, slonce_el=60.0, chmury=0.0),
+    "lato_rano": Pogoda(powietrze=9.0, slonce_az=75.0, slonce_el=9.0, chmury=0.1),
+    "upal_rano": Pogoda(powietrze=17.0, slonce_az=70.0, slonce_el=9.0, chmury=0.0),
 }
 
 

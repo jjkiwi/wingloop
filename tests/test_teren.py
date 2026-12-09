@@ -151,6 +151,22 @@ def test_from_close_a_person_is_warm_less_evenly_than_a_boulder(dolina):
     assert even[0] < even[1]
 
 
+def test_at_summer_dawn_a_person_stands_out_from_the_ground_more_than_at_noon(dolina):
+    """At noon the sunlit ground is nearly as warm as a jacket; at dawn it is cool."""
+    t = dolina[0]
+    above = []
+    for day in ("lato", "lato_rano"):
+        pg = T.DNI[day]
+        temp = t.temperatura(pg)
+        parts = O.czlowiek("lezy", pg.powietrze, np.random.default_rng(3))
+        person = O.Obiekt("czlowiek_lezy", 40.0, 300.0, 0.0, 0.5, O.nasloneczne(parts, 6.0))
+        person.z, person.slonce = float(t.wysokosc(40.0, 300.0)), pg.slonce()
+        v = K.zdjecie(t, temp, [person], KAMERY["t256s"], (40.0, 300.0, person.z + 35.0), 0.0)
+        spots = [s for s in W.plamy(v) if np.hypot(*(s.gdzie[:2] - (40.0, 300.0))) < 2.0]
+        above.append(max((s.cechy[1] for s in spots), default=0.0))
+    assert above[1] > above[0] + 3.0
+
+
 def test_as_many_of_each_kind_as_the_table_says():
     rng = np.random.default_rng(0)
     for kind, (least, most) in O.SKLAD.items():

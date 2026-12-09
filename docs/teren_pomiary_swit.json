@@ -1,0 +1,228 @@
+{
+ "opis": "Tura 11. (1) Gdzie w ciepłe dni giną ludzie: 480 lotów T256s z tury 9/10 (mózg z 7 cechami, 2 rundy). (2) Bez lotów: dni lekcji z porą roku (wysokość słońca z pory roku zgodnej z temperaturą, szer. 49,3°, powietrze -12..30 C) wobec obecnych; przedział potwierdzający, próg 0, 6000 zdjęć T256s, ocena na odłożonym losowaniu z dni z porą roku, 2 okablowania. (3) Oceny potwierdzania 851 kandydatów obejrzanych z bliska w 90 lotach nad dolinami do nauki (ziarna 180-269), obecny mózg. (4) Świt latem: 60 lotów na dzień (samolot 60 m, tiltrotor 60 m, quad 40 m; obszary 0-19 doliny testowej), obecny mózg.",
+ "gdzie_gina_480_lotow": {
+  "lato": {
+   "kandydaci_ludzie": 78,
+   "potwierdzeni": 27,
+   "odrzuceni": 51
+  },
+  "upal": {
+   "kandydaci_ludzie": 51,
+   "potwierdzeni": 12,
+   "odrzuceni": 38
+  },
+  "jesien_i_mroz": {
+   "kandydaci_ludzie": 226,
+   "potwierdzeni": 217,
+   "odrzuceni": 6
+  }
+ },
+ "dni_lekcji_bez_lotow": {
+  "jednorodne dni": {
+   "wszystkie:ludzie": "0.797 (348)",
+   "wszystkie:glazy": "0.053 (253)",
+   "wszystkie:kozice": "0.221 (204)",
+   "wszystkie:lisy": "0.432 (294)",
+   "cieple_slonce:ludzie": "0.600 (20)",
+   "cieple_slonce:glazy": "0.074 (27)",
+   "cieple_slonce:kozice": "0.031 (16)",
+   "cieple_slonce:lisy": "0.500 (25)",
+   "cieple:ludzie": "0.719 (155)",
+   "cieple:glazy": "0.081 (93)",
+   "cieple:kozice": "0.198 (96)",
+   "cieple:lisy": "0.402 (102)",
+   "zimne:ludzie": "0.860 (193)",
+   "zimne:glazy": "0.037 (160)",
+   "zimne:kozice": "0.241 (108)",
+   "zimne:lisy": "0.448 (192)"
+  },
+  "dni z porą roku": {
+   "wszystkie:ludzie": "0.780 (348)",
+   "wszystkie:glazy": "0.075 (253)",
+   "wszystkie:kozice": "0.162 (204)",
+   "wszystkie:lisy": "0.378 (294)",
+   "cieple_slonce:ludzie": "0.625 (20)",
+   "cieple_slonce:glazy": "0.093 (27)",
+   "cieple_slonce:kozice": "0.094 (16)",
+   "cieple_slonce:lisy": "0.260 (25)",
+   "cieple:ludzie": "0.710 (155)",
+   "cieple:glazy": "0.091 (93)",
+   "cieple:kozice": "0.156 (96)",
+   "cieple:lisy": "0.304 (102)",
+   "zimne:ludzie": "0.837 (193)",
+   "zimne:glazy": "0.066 (160)",
+   "zimne:kozice": "0.167 (108)",
+   "zimne:lisy": "0.417 (192)"
+  }
+ },
+ "oceny_potwierdzania_doliny_lekcji": {
+  "mediana_sredniej_oceny": {
+   "zimne": {
+    "czlowiek": 0.064,
+    "glaz": -0.039,
+    "kozica": -0.017,
+    "lis": -0.024,
+    "tlo": -0.177
+   },
+   "cieple_powyzej_12C": {
+    "czlowiek": 0.0,
+    "glaz": -0.034,
+    "kozica": -0.015,
+    "lis": -0.02,
+    "tlo": -0.269
+   }
+  },
+  "prog_tylko_w_cieple_dni": {
+   "0": {
+    "ludzie": "19/26",
+    "inne": "7/204"
+   },
+   "-0.002": {
+    "ludzie": "21/26",
+    "inne": "30/204"
+   },
+   "-0.006": {
+    "ludzie": "25/26",
+    "inne": "40/204"
+   },
+   "-0.010": {
+    "ludzie": "26/26",
+    "inne": "51/204"
+   }
+  }
+ },
+ "swit_latem_obszary_0_19": {
+  "dni": {
+   "lato_rano": "powietrze 9 C, słońce az 75, el 9, chmury 0.1",
+   "upal_rano": "powietrze 17 C, słońce az 70, el 9, chmury 0"
+  },
+  "razem_105_ludzi": {
+   "jesien": [
+    62,
+    16
+   ],
+   "mroz": [
+    56,
+    7
+   ],
+   "lato": [
+    14,
+    5
+   ],
+   "lato_rano": [
+    48,
+    16
+   ],
+   "upal": [
+    5,
+    8
+   ],
+   "upal_rano": [
+    43,
+    10
+   ]
+  },
+  "uwaga": "[znalezieni, fałszywe alarmy]",
+  "platformy": {
+   "samolot": {
+    "lato": [
+     6,
+     2
+    ],
+    "lato_rano": [
+     21,
+     9
+    ],
+    "upal": [
+     2,
+     2
+    ],
+    "upal_rano": [
+     18,
+     3
+    ]
+   },
+   "vtol": {
+    "lato": [
+     4,
+     2
+    ],
+    "lato_rano": [
+     19,
+     6
+    ],
+    "upal": [
+     2,
+     3
+    ],
+    "upal_rano": [
+     18,
+     5
+    ]
+   },
+   "quad": {
+    "lato": [
+     4,
+     1
+    ],
+    "lato_rano": [
+     8,
+     1
+    ],
+    "upal": [
+     1,
+     3
+    ],
+    "upal_rano": [
+     7,
+     2
+    ]
+   }
+  },
+  "roznica_swit_minus_poludnie": {
+   "lato": {
+    "znalezieni": [
+     34,
+     26,
+     43
+    ],
+    "falszywe": [
+     11,
+     2,
+     22
+    ]
+   },
+   "upal": {
+    "znalezieni": [
+     38,
+     28,
+     48
+    ],
+    "falszywe": [
+     2,
+     -7,
+     12
+    ]
+   },
+   "uwaga": "suma, 95% przedział bootstrapu po lotach"
+  },
+  "kandydaci_ludzie_odrzuceni": {
+   "lato": [
+    40,
+    26
+   ],
+   "lato_rano": [
+    55,
+    7
+   ],
+   "upal": [
+    26,
+    21
+   ],
+   "upal_rano": [
+    59,
+    16
+   ]
+  }
+ }
+}

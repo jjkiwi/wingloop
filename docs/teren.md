@@ -713,6 +713,84 @@ także w siedmiu cechach. Zysk mieści się w granicach przypadku, a dla każdej
 kamery to kolejne 90 lotów do nauki. Zostają dwie rundy. Surowe wyniki są w
 `docs/teren_pomiary_runda3.json`.
 
+## Nauka: lato o świcie (grudzień 2026, tura 11)
+
+**Gdzie giną ludzie w ciepłe dni.** W 480 lotach z tur 9 i 10 dron w ciepłe
+dni zauważa ludzi z wysoka, ale odrzuca ich przy bliższym spojrzeniu:
+
+| dzień | kandydaci-ludzie | potwierdzeni | odrzuceni |
+| --- | --- | --- | --- |
+| jesień i mróz | 226 | 217 | 6 |
+| lato | 78 | 27 | 51 |
+| upał | 51 | 12 | 38 |
+
+W ciepły dzień nogi giną na tle ziemi nagrzanej słońcem. Z 35 m widać tylko
+twarz i kurtkę: plamę około 0,9 × 0,45 m, około 10 K cieplejszą od
+powietrza. Tak samo wygląda kozica. Przedział potwierdzający daje takiemu
+człowiekowi średnio zero, czyli „nie wiem”, a zero liczy się jako
+odrzucenie.
+
+**Trzy próby naprawy w mózgu, wszystkie bez skutku.**
+
+- **Dni lekcji z porą roku.** Wysokość słońca wynika z pory roku zgodnej
+  z temperaturą (szerokość 49,3°), a temperatura sięga 30 °C. W obecnych
+  lekcjach zdarza się −12 °C ze słońcem 58° nad horyzontem, czego w Tatrach
+  nie ma. Bez lotów, na zdjęciach z dni z porą roku, mózg uczony na nich
+  uznaje tyle samo ludzi co obecny: 78% wobec 80%, a w ciepłe, słoneczne
+  dni 63% wobec 60% (tylko 20 osób).
+- **Próg tylko w ciepłe dni.** Sprawdzony na 90 lotach nad dolinami do
+  nauki: 851 kandydatów obejrzanych z bliska. W ciepłe dni ludzie mają
+  medianę oceny 0,000, kozice −0,015, głazy −0,034. Próg −0,002 daje
+  2 ludzi więcej (21 z 26) i 23 inne plamy więcej (30 z 204). Ludzie i
+  kozice leżą za blisko siebie.
+- **Bliżej.** Na zdjęciach z lekcji ciepły człowiek dostaje „nie wiem” przy
+  każdym pikselu, od 0,03 do 0,2 m, czyli z 10–40 m. Kozica i lis często
+  też.
+
+W południe ciepłego dnia ta kamera nie daje mózgowi z czego odróżnić
+człowieka od kozicy.
+
+**Świt.** Dwa nowe dni testowe (`teren.DNI`) to te same lata o świcie:
+`lato_rano` (9 °C, słońce 9° nad horyzontem na wschód-północny wschód) i
+`upal_rano` (17 °C po upalnej nocy). Leci ten sam mózg nad tymi samymi 20
+obszarami doliny testowej, 105 ludzi na dzień:
+
+| dzień | znalezieni | fałszywe alarmy | kandydaci-ludzie odrzuceni |
+| --- | --- | --- | --- |
+| jesień | 62 | 16 | |
+| mróz | 56 | 7 | |
+| lato, południe | 14 | 5 | 26 z 40 |
+| **lato, świt** | **48** | 16 | 7 z 55 |
+| upał, południe | 5 | 8 | 21 z 26 |
+| **upał, świt** | **43** | 10 | 16 z 59 |
+
+O świcie dron znajduje latem trzy razy więcej ludzi, a w upał osiem razy
+więcej, prawie tyle co jesienią. Różnica świt − południe wynosi +34
+znalezionych (95% przedział od +26 do +43) latem i +38 (od +28 do +48) w
+upał. Fałszywych alarmów jest o 11 więcej latem (od +2 do +22) i o 2 w
+upał (od −7 do +12). Dodatkowe alarmy to prawie same głazy: latem +9
+głazów i +2 plamy gołej ziemi, w upał +5 głazów, +1 lis i 4 plamy gołej
+ziemi mniej.
+
+Ten sam leżący człowiek z 35 m, nad tym samym miejscem:
+
+| | nadwyżka nad tłem | pole plamy | długość | równość ciepła |
+| --- | --- | --- | --- | --- |
+| południe | 4,8 K | 0,3 m² | 0,74 m | 0,73 |
+| świt | 10,0 K | 0,7 m² | 1,21 m | 0,49 |
+
+O świcie widać całą sylwetkę, a twarz wyraźnie odstaje od kurtki. Każdy
+dron zyskuje: samolot latem 6 → 21, tiltrotor 4 → 19, quad 4 → 8.
+
+Fałszywe alarmy o świcie są raczej zawyżone. Głaz ma w symulatorze ciepło
+popołudnia przez cały dzień, a w rzeczywistości o świcie jest najzimniejszy.
+Ziemia nie stygnie też w nocy poniżej powietrza.
+
+**Wniosek dla ratowników:** latem zlecać przeszukiwanie termowizją o
+świcie, nie w ciągu dnia. W ciepły dzień w południe dron z T256s znajduje
+co siódmą do co dwudziestej osoby, o świcie prawie połowę. Surowe wyniki są
+w `docs/teren_pomiary_swit.json`.
+
 ## Filmy
 
 - **Z widoku trzeciej osoby** (`film.film`): samolot z tyłu nad doliną.
@@ -729,19 +807,13 @@ kamery to kolejne 90 lotów do nauki. Zostają dwie rundy. Surowe wyniki są w
 
 ## Co dalej
 
-- Upał: z bliska człowiek i nagrzany głaz wyglądają prawie tak samo. Szukać
-  o świcie, gdy ziemia jest chłodna i plamą stają się też stojący. Albo
-  zmierzyć kształt: kamera pochylona przy potwierdzaniu, żeby widzieć
-  sylwetkę z boku.
-- Upał i lato to teraz granica kamery, nie mózgu (tura 6). Sprawdzić niższe
-  przeszukiwanie w ciepłe dni (40 m: piksel około 0,17 m zamiast 0,25 m) albo
-  kamerę 384, i ile pokrycia to kosztuje.
+- Świt latem działa (tura 11). Do sprawdzenia: noc (bez słońca, głazy
+  wystygłe; wymaga stygnięcia skał i ziemi w modelu) i wieczór (ziemia
+  jeszcze nagrzana), żeby dać ratownikom okno godzin, a nie jedną porę.
+- W południe ciepłego dnia granicą jest kamera, nie mózg (tury 6, 10, 11).
+  Sprawdzić kamerę 384 i to, ile pokrycia kosztuje.
 - Wariant z wyczuciem dnia (84% zgłoszeń to ludzie, 138 znalezionych) jako
   tryb do wyboru, gdy operator ma mało czasu na fałszywe alarmy.
-- Ciepłe dni z równością ciepła tracą znalezionych, a cechy o wnętrzu
-  plamy nie pomagają (tura 10): plama człowieka z bliska ma za mało
-  pikseli. Zamiast nowej cechy obniżyć potwierdzanie w ciepłe dni (więcej
-  pikseli na człowieka) albo potwierdzać kamerą 384.
 - Operator zamiast odrzucania: kandydaci odrzuceni z bliska albo
   nieobejrzani idą do człowieka z obrazem (`operator.py` już to umie w
   arenie).
