@@ -20,6 +20,7 @@ brain took for people and flew down to, which pictures picked at random hardly e
 
 from __future__ import annotations
 
+from dataclasses import replace
 from pathlib import Path
 
 import numpy as np
@@ -38,7 +39,7 @@ ZIARNO = 1000
 DOLINY = (1, 2, 3)
 #: Raised whenever the ground, the objects, the camera or the measures change what a
 #: lesson holds: kept lessons of another version are flown again.
-WERSJA = 5
+WERSJA = 6
 #: How many pictures the lessons are: with days from frost to heat, 1500 held too few
 #: people for the hot ones (docs/teren.md).
 UJECIA = 3000
@@ -60,19 +61,43 @@ TLO_Z_LOTOW = 0.1
 #: bare ground that brain still flies down to, and learning those took one in five of
 #: its false alarms away (88 -> 71; docs/teren.md, tura 7).
 RUNDY = 2
+#: The shares of lesson days with the sun low (dawn or evening) and of nights
+#: (:func:`pogoda_lekcji`).
+NISKIE = 1 / 6
+NOCE = 1 / 6
 DATA = Path(__file__).resolve().parent.parent / "data"
 
 
 def pogoda_lekcji(rng) -> T.Pogoda:
     """A day for a lesson: between a hard frost and a hot summer afternoon, the sun low or
     high, clear or overcast. The brain is to know a person on any of them -- and on a hot
-    day a sunlit boulder is warmer than a person."""
-    return T.Pogoda(
+    day a sunlit boulder is warmer than a person.
+
+    One day in :data:`NISKIE` the sun is low: at dawn in the east, or in the evening in the
+    west, boulders still warm from the afternoon (:attr:`~.teren.Pogoda.pamiec`); and one
+    in :data:`NOCE` it is night, the ground and rock giving their warmth to the sky. Taught
+    on days alone, the brain took the warm boulders of an evening for people and hardly
+    noticed a person at night (docs/teren.md, tura 12)."""
+    pg = T.Pogoda(
         powietrze=float(rng.uniform(-12.0, 25.0)),
         slonce_az=float(rng.uniform(100.0, 260.0)),
         slonce_el=float(rng.uniform(8.0, 58.0)),
         chmury=float(rng.uniform(0.0, 0.9)),
     )
+    pora = rng.uniform()
+    if pora < NISKIE:
+        west = rng.uniform() < 0.5
+        pg = replace(
+            pg,
+            slonce_az=float(rng.uniform(250.0, 300.0) if west else rng.uniform(60.0, 110.0)),
+            slonce_el=float(rng.uniform(2.0, 12.0)),
+            pamiec=float(rng.uniform(0.2, 0.6)) if west else 0.0,
+        )
+    elif pora < NISKIE + NOCE:
+        pg = replace(
+            pg, slonce_el=float(rng.uniform(-25.0, -5.0)), pamiec=float(rng.uniform(0.0, 0.3))
+        )
+    return pg
 
 
 def nagraj(

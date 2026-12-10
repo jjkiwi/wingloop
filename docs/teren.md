@@ -791,6 +791,77 @@ Ziemia nie stygnie też w nocy poniżej powietrza.
 co siódmą do co dwudziestej osoby, o świcie prawie połowę. Surowe wyniki są
 w `docs/teren_pomiary_swit.json`.
 
+## Nauka: wieczór i noc (grudzień 2026, tura 12)
+
+**Noc i wieczór w modelu.** Ziemia i skała po zachodzie słońca oddają ciepło
+niebu (`teren.WYPROMIENIOWANIE`: 3 K poniżej tego, co dałoby powietrze, mniej
+pod chmurami; woda nie). Po słonecznym dniu trzymają część ciepła z
+południa (`Pogoda.pamiec`): około połowy o zachodzie, piątą część o północy.
+Cztery nowe dni testowe: `lato_wieczor` (18 °C, słońce 6° na zachodzie),
+`upal_wieczor` (24 °C), `lato_noc` (11 °C) i `upal_noc` (19 °C). Dotychczasowe
+dni i lekcje są co do bitu takie same jak przedtem. Latem o północy trawa
+jest o 2,4 K chłodniejsza od powietrza, a głaz tylko o 0,4 K cieplejszy;
+wieczorem głaz jest o 16 K cieplejszy od powietrza.
+
+**Mózg uczony tylko w dzień.** Ten sam mózg co w turach 9–11, te same 20
+obszarów doliny testowej, 105 ludzi na dzień:
+
+| | znalezieni | fałszywe alarmy | w tym głazy | kandydaci z wysoka |
+| --- | --- | --- | --- | --- |
+| lato, wieczór | 31 | 80 | 75 | 590 |
+| upał, wieczór | 37 | 98 | 91 | 563 |
+| lato, noc | 26 | 0 | 0 | 129 |
+| upał, noc | 15 | 0 | 0 | 130 |
+
+Wieczorem bierze ciepłe po południu głazy za ludzi: nigdy takich nie
+widział, bo w lekcjach nagrzany głaz zawsze miał słońce na niebie. Nocą
+zgłoszenia są pewne, ale z wysoka zauważa pięć razy mniej plam niż o
+świcie: zimna ziemia i chłodne kurtki dają cechy, których nie zna.
+
+**Lekcje także wieczorem, o świcie i w nocy.** `lekcje.pogoda_lekcji`: jeden
+dzień lekcji na sześć ma słońce nisko (2–12°), pół na wschodzie (świt), pół
+na zachodzie z ciepłem dnia w skałach (`pamiec` 0,2–0,6). Jeden na sześć to
+noc (słońce 5–25° pod horyzontem, `pamiec` 0–0,3). Reszta jak dotąd.
+`lekcje.WERSJA` = 6, więc lekcje i obie rundy lotów do nauki nagrywają się
+od nowa; zakresy obejmują dni testowe, ale ich nie powtarzają.
+
+**Wynik.** Te same loty testowe co wyżej, mózg z nowymi lekcjami (T256s,
+po 60 lotów na dzień: samolot, tiltrotor, quad, ziarna 0–19):
+
+| dzień | znalezieni | fałszywe alarmy |
+| --- | --- | --- |
+| jesień | 62 → 63 | 16 → 22 |
+| mróz | 56 → 60 | 7 → 11 |
+| lato, południe | 14 → 14 | 5 → 14 |
+| upał, południe | 5 → 12 | 8 → 5 |
+| lato, świt | 48 → 57 | 16 → 16 |
+| upał, świt | 43 → 55 | 10 → 17 |
+| **lato, wieczór** | 31 → 36 | **80 → 15** |
+| **upał, wieczór** | 37 → 35 | **98 → 12** |
+| **lato, noc** | **26 → 52** | 0 → 1 |
+| **upał, noc** | **15 → 37** | 0 → 0 |
+
+Różnice z 95% przedziałami (bootstrap po lotach):
+
+| pora | znalezieni | fałszywe alarmy | zgłoszenie to człowiek |
+| --- | --- | --- | --- |
+| dzień (4 dni) | +12 (od −4 do +28) | +16 (od +1 do +31) | 79% → 74% |
+| świt | +21 (od +11 do +32) | +7 (od −5 do +19) | 78% → 77% |
+| wieczór | +3 (od −6 do +13) | −151 (od −181 do −122) | 28% → 72% |
+| noc | +48 (od +33 do +64) | +1 (od 0 do +3) | 100% → 99% |
+| razem | +84 (od +57 do +110) | −127 (od −171 do −85) | 58% → 79% |
+
+Wieczorem głazów branych za ludzi jest 166 → 5. Nocą mózg zauważa z wysoka
+prawie dwa razy więcej plam (259 → 458) i znajduje dwa razy więcej ludzi,
+prawie bez fałszywych alarmów. Koszt: w dzień fałszywych alarmów jest o 16
+więcej (lisy, kozice i jesienią głazy), przy 12 znalezionych
+więcej. Lekcji dziennych jest teraz o jedną trzecią mniej.
+
+**Okno godzin dla ratowników (T256s, lato, 105 zaginionych):** noc 52, świt
+57, wieczór 36, południe 14. W upał: noc 37, świt 55, wieczór 35, południe 12.
+Latem przeszukiwać termowizją od zmroku do rana, nie w dzień. Surowe wyniki
+są w `docs/teren_pomiary_noc.json`.
+
 ## Filmy
 
 - **Z widoku trzeciej osoby** (`film.film`): samolot z tyłu nad doliną.
@@ -807,9 +878,8 @@ w `docs/teren_pomiary_swit.json`.
 
 ## Co dalej
 
-- Świt latem działa (tura 11). Do sprawdzenia: noc (bez słońca, głazy
-  wystygłe; wymaga stygnięcia skał i ziemi w modelu) i wieczór (ziemia
-  jeszcze nagrzana), żeby dać ratownikom okno godzin, a nie jedną porę.
+- Noc, świt i wieczór działają (tury 11, 12). Do sprawdzenia: więcej dni
+  lekcji w ogóle, żeby dzień nie płacił za noc (fałszywe alarmy w dzień +16).
 - W południe ciepłego dnia granicą jest kamera, nie mózg (tury 6, 10, 11).
   Sprawdzić kamerę 384 i to, ile pokrycia kosztuje.
 - Wariant z wyczuciem dnia (84% zgłoszeń to ludzie, 138 znalezionych) jako

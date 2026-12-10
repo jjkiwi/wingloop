@@ -7,6 +7,7 @@ import pytest
 
 from wingloop.dronomucha.platformy import KAMERY, PLATFORMY
 from wingloop.dronomucha.teren import kamera as K
+from wingloop.dronomucha.teren import lekcje as L
 from wingloop.dronomucha.teren import lot as LOT
 from wingloop.dronomucha.teren import obiekty as O
 from wingloop.dronomucha.teren import teren as T
@@ -447,3 +448,14 @@ def test_second_round_flies_other_areas_after_the_first(tmp_path, monkeypatch):
     fl, pl = L._z_rund("proba", cam, 2)
     assert flown == [(0, 1), (1, 1), (2, 1), (3, 2), (4, 2), (5, 2)]  # both kept
     assert sorted(set(fl[:, 0])) == [0.0, 1.0, 2.0, 3.0, 4.0, 5.0] and pl.sum() == 6
+
+
+def test_the_lessons_hold_evenings_and_nights_as_well_as_days():
+    """Taught on days alone the brain took an evening's warm boulders for people: about
+    one lesson day in six is now an evening or a dawn, and one in six a night."""
+    rng = np.random.default_rng(0)
+    days = [L.pogoda_lekcji(rng) for _ in range(600)]
+    nights = sum(d.slonce_el < 0 for d in days)
+    evenings = sum(0 < d.slonce_el <= 12 and d.pamiec > 0 for d in days)
+    assert 70 < nights < 130 and 25 < evenings < 75
+    assert all(d.pamiec == 0 for d in days if d.slonce_el > 12)

@@ -1,0 +1,677 @@
+{
+ "jesien": {
+  "A": {
+   "zn": 62,
+   "fa": 16,
+   "rodz": {
+    "glaz": 9,
+    "tlo": 4,
+    "kozica": 2,
+    "lis": 1
+   },
+   "czl": {
+    "potwierdzony": 62,
+    "czeka": 1,
+    "odrzucony": 1
+   },
+   "kand": 601,
+   "plat": {
+    "samolot": [
+     25,
+     8
+    ],
+    "vtol": [
+     28,
+     7
+    ],
+    "quad": [
+     9,
+     1
+    ]
+   }
+  },
+  "B": {
+   "zn": 63,
+   "fa": 22,
+   "rodz": {
+    "glaz": 14,
+    "tlo": 1,
+    "kozica": 4,
+    "lis": 3
+   },
+   "czl": {
+    "potwierdzony": 63,
+    "czeka": 1
+   },
+   "kand": 472,
+   "plat": {
+    "samolot": [
+     26,
+     7
+    ],
+    "vtol": [
+     28,
+     10
+    ],
+    "quad": [
+     9,
+     5
+    ]
+   }
+  },
+  "dz": [
+   1,
+   -8.0,
+   10.0
+  ],
+  "df": [
+   6,
+   -3.0,
+   15.0
+  ]
+ },
+ "mroz": {
+  "A": {
+   "zn": 56,
+   "fa": 7,
+   "rodz": {
+    "kozica": 1,
+    "glaz": 6
+   },
+   "czl": {
+    "potwierdzony": 56,
+    "czeka": 1
+   },
+   "kand": 335,
+   "plat": {
+    "samolot": [
+     22,
+     4
+    ],
+    "vtol": [
+     25,
+     3
+    ],
+    "quad": [
+     9,
+     0
+    ]
+   }
+  },
+  "B": {
+   "zn": 60,
+   "fa": 11,
+   "rodz": {
+    "kozica": 2,
+    "glaz": 7,
+    "lis": 2
+   },
+   "czl": {
+    "potwierdzony": 60,
+    "odrzucony": 6
+   },
+   "kand": 415,
+   "plat": {
+    "samolot": [
+     26,
+     5
+    ],
+    "vtol": [
+     30,
+     4
+    ],
+    "quad": [
+     4,
+     2
+    ]
+   }
+  },
+  "dz": [
+   4,
+   -5.0,
+   13.0
+  ],
+  "df": [
+   4,
+   0.0,
+   9.0
+  ]
+ },
+ "lato": {
+  "A": {
+   "zn": 14,
+   "fa": 5,
+   "rodz": {
+    "tlo": 2,
+    "glaz": 3
+   },
+   "czl": {
+    "odrzucony": 26,
+    "potwierdzony": 14
+   },
+   "kand": 835,
+   "plat": {
+    "samolot": [
+     6,
+     2
+    ],
+    "vtol": [
+     4,
+     2
+    ],
+    "quad": [
+     4,
+     1
+    ]
+   }
+  },
+  "B": {
+   "zn": 14,
+   "fa": 14,
+   "rodz": {
+    "lis": 5,
+    "tlo": 4,
+    "glaz": 4,
+    "kozica": 1
+   },
+   "czl": {
+    "odrzucony": 27,
+    "potwierdzony": 14
+   },
+   "kand": 567,
+   "plat": {
+    "samolot": [
+     4,
+     3
+    ],
+    "vtol": [
+     5,
+     5
+    ],
+    "quad": [
+     5,
+     6
+    ]
+   }
+  },
+  "dz": [
+   0,
+   -6.0,
+   6.0
+  ],
+  "df": [
+   9,
+   1.0,
+   18.0
+  ]
+ },
+ "lato_rano": {
+  "A": {
+   "zn": 48,
+   "fa": 16,
+   "rodz": {
+    "glaz": 12,
+    "tlo": 4
+   },
+   "czl": {
+    "potwierdzony": 48,
+    "odrzucony": 7
+   },
+   "kand": 662,
+   "plat": {
+    "samolot": [
+     21,
+     9
+    ],
+    "vtol": [
+     19,
+     6
+    ],
+    "quad": [
+     8,
+     1
+    ]
+   }
+  },
+  "B": {
+   "zn": 57,
+   "fa": 16,
+   "rodz": {
+    "glaz": 12,
+    "tlo": 2,
+    "kozica": 1,
+    "lis": 1
+   },
+   "czl": {
+    "potwierdzony": 57,
+    "odrzucony": 7
+   },
+   "kand": 544,
+   "plat": {
+    "samolot": [
+     26,
+     9
+    ],
+    "vtol": [
+     22,
+     4
+    ],
+    "quad": [
+     9,
+     3
+    ]
+   }
+  },
+  "dz": [
+   9,
+   2.0,
+   16.0
+  ],
+  "df": [
+   0,
+   -9.0,
+   9.0
+  ]
+ },
+ "lato_wieczor": {
+  "A": {
+   "zn": 31,
+   "fa": 80,
+   "rodz": {
+    "glaz": 75,
+    "tlo": 4,
+    "lis": 1
+   },
+   "czl": {
+    "potwierdzony": 31,
+    "odrzucony": 19,
+    "czeka": 1
+   },
+   "kand": 590,
+   "plat": {
+    "samolot": [
+     12,
+     28
+    ],
+    "vtol": [
+     13,
+     44
+    ],
+    "quad": [
+     6,
+     8
+    ]
+   }
+  },
+  "B": {
+   "zn": 36,
+   "fa": 15,
+   "rodz": {
+    "kozica": 5,
+    "lis": 7,
+    "glaz": 3
+   },
+   "czl": {
+    "potwierdzony": 36,
+    "odrzucony": 20,
+    "czeka": 1
+   },
+   "kand": 577,
+   "plat": {
+    "samolot": [
+     14,
+     4
+    ],
+    "vtol": [
+     14,
+     5
+    ],
+    "quad": [
+     8,
+     6
+    ]
+   }
+  },
+  "dz": [
+   5,
+   -2.0,
+   13.0
+  ],
+  "df": [
+   -65,
+   -87.02499999999999,
+   -44.0
+  ]
+ },
+ "lato_noc": {
+  "A": {
+   "zn": 26,
+   "fa": 0,
+   "rodz": {},
+   "czl": {
+    "potwierdzony": 26,
+    "odrzucony": 11
+   },
+   "kand": 129,
+   "plat": {
+    "samolot": [
+     12,
+     0
+    ],
+    "vtol": [
+     11,
+     0
+    ],
+    "quad": [
+     3,
+     0
+    ]
+   }
+  },
+  "B": {
+   "zn": 52,
+   "fa": 1,
+   "rodz": {
+    "kozica": 1
+   },
+   "czl": {
+    "odrzucony": 8,
+    "potwierdzony": 52
+   },
+   "kand": 228,
+   "plat": {
+    "samolot": [
+     20,
+     1
+    ],
+    "vtol": [
+     23,
+     0
+    ],
+    "quad": [
+     9,
+     0
+    ]
+   }
+  },
+  "dz": [
+   26,
+   14.0,
+   38.0
+  ],
+  "df": [
+   1,
+   0.0,
+   3.0
+  ]
+ },
+ "upal": {
+  "A": {
+   "zn": 5,
+   "fa": 8,
+   "rodz": {
+    "glaz": 3,
+    "tlo": 4,
+    "kozica": 1
+   },
+   "czl": {
+    "potwierdzony": 5,
+    "odrzucony": 21
+   },
+   "kand": 840,
+   "plat": {
+    "samolot": [
+     2,
+     2
+    ],
+    "vtol": [
+     2,
+     3
+    ],
+    "quad": [
+     1,
+     3
+    ]
+   }
+  },
+  "B": {
+   "zn": 12,
+   "fa": 5,
+   "rodz": {
+    "tlo": 3,
+    "kozica": 1,
+    "lis": 1
+   },
+   "czl": {
+    "potwierdzony": 12,
+    "odrzucony": 14,
+    "czeka": 1
+   },
+   "kand": 723,
+   "plat": {
+    "samolot": [
+     5,
+     2
+    ],
+    "vtol": [
+     5,
+     2
+    ],
+    "quad": [
+     2,
+     1
+    ]
+   }
+  },
+  "dz": [
+   7,
+   1.0,
+   13.0
+  ],
+  "df": [
+   -3,
+   -10.0,
+   4.0
+  ]
+ },
+ "upal_rano": {
+  "A": {
+   "zn": 43,
+   "fa": 10,
+   "rodz": {
+    "glaz": 8,
+    "lis": 1,
+    "kozica": 1
+   },
+   "czl": {
+    "potwierdzony": 43,
+    "odrzucony": 16
+   },
+   "kand": 637,
+   "plat": {
+    "samolot": [
+     18,
+     3
+    ],
+    "vtol": [
+     18,
+     5
+    ],
+    "quad": [
+     7,
+     2
+    ]
+   }
+  },
+  "B": {
+   "zn": 55,
+   "fa": 17,
+   "rodz": {
+    "glaz": 10,
+    "lis": 2,
+    "kozica": 5
+   },
+   "czl": {
+    "potwierdzony": 55,
+    "odrzucony": 11
+   },
+   "kand": 496,
+   "plat": {
+    "samolot": [
+     22,
+     4
+    ],
+    "vtol": [
+     25,
+     10
+    ],
+    "quad": [
+     8,
+     3
+    ]
+   }
+  },
+  "dz": [
+   12,
+   5.0,
+   20.0
+  ],
+  "df": [
+   7,
+   -1.0,
+   15.0
+  ]
+ },
+ "upal_wieczor": {
+  "A": {
+   "zn": 37,
+   "fa": 98,
+   "rodz": {
+    "glaz": 91,
+    "tlo": 5,
+    "kozica": 1,
+    "lis": 1
+   },
+   "czl": {
+    "potwierdzony": 37,
+    "odrzucony": 20,
+    "czeka": 1
+   },
+   "kand": 563,
+   "plat": {
+    "samolot": [
+     15,
+     44
+    ],
+    "vtol": [
+     14,
+     44
+    ],
+    "quad": [
+     8,
+     10
+    ]
+   }
+  },
+  "B": {
+   "zn": 35,
+   "fa": 12,
+   "rodz": {
+    "kozica": 3,
+    "glaz": 2,
+    "tlo": 4,
+    "lis": 3
+   },
+   "czl": {
+    "potwierdzony": 35,
+    "odrzucony": 20,
+    "czeka": 1
+   },
+   "kand": 599,
+   "plat": {
+    "samolot": [
+     14,
+     3
+    ],
+    "vtol": [
+     13,
+     6
+    ],
+    "quad": [
+     8,
+     3
+    ]
+   }
+  },
+  "dz": [
+   -2,
+   -8.0,
+   4.0
+  ],
+  "df": [
+   -86,
+   -106.0,
+   -67.0
+  ]
+ },
+ "upal_noc": {
+  "A": {
+   "zn": 15,
+   "fa": 0,
+   "rodz": {},
+   "czl": {
+    "odrzucony": 21,
+    "potwierdzony": 15
+   },
+   "kand": 130,
+   "plat": {
+    "samolot": [
+     4,
+     0
+    ],
+    "vtol": [
+     7,
+     0
+    ],
+    "quad": [
+     4,
+     0
+    ]
+   }
+  },
+  "B": {
+   "zn": 37,
+   "fa": 0,
+   "rodz": {},
+   "czl": {
+    "odrzucony": 21,
+    "potwierdzony": 37
+   },
+   "kand": 230,
+   "plat": {
+    "samolot": [
+     15,
+     0
+    ],
+    "vtol": [
+     15,
+     0
+    ],
+    "quad": [
+     7,
+     0
+    ]
+   }
+  },
+  "dz": [
+   22,
+   12.0,
+   32.024999999999636
+  ],
+  "df": [
+   0,
+   0.0,
+   0.0
+  ]
+ }
+}
