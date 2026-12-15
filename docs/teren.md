@@ -862,6 +862,33 @@ więcej. Lekcji dziennych jest teraz o jedną trzecią mniej.
 Latem przeszukiwać termowizją od zmroku do rana, nie w dzień. Surowe wyniki
 są w `docs/teren_pomiary_noc.json`.
 
+## Nauka: więcej lekcji (grudzień 2026, tura 13, wynik negatywny)
+
+Pomysł: w turze 12 co trzeci dzień lekcji stał się świtem, wieczorem albo
+nocą, a lekcji nie przybyło, więc dziennych było o jedną trzecią mniej. Może
+stąd 16 fałszywych alarmów więcej w dzień. Próba: 4500 zdjęć zamiast 3000 i
+135 lotów do nauki zamiast 90 w każdej z dwóch rund, czyli dziennych lekcji
+znów tyle co przed turą 12.
+
+Obecny mózg przeleciał jeszcze raz te same 600 lotów testowych (20 obszarów ×
+3 platformy × 10 dni, T256s) w nowym kontenerze i dał co do sztuki te same
+liczby co w turze 12, więc porównanie jest lot w lot. Różnice (95% przedziały,
+bootstrap po lotach):
+
+| pora | znalezieni | fałszywe alarmy | zgłoszenie to człowiek |
+| --- | --- | --- | --- |
+| dzień (4 dni) | 149 → 157, +8 (od −4 do +21) | 52 → 50, −2 (od −16 do +11) | 74% → 76% |
+| świt | 112 → 116, +4 (od −4 do +12) | 33 → 34, +1 (od −10 do +12) | 77% → 77% |
+| wieczór | 71 → 74, +3 (od −8 do +14) | 27 → 16, −11 (od −22 do −1) | 72% → 82% |
+| noc | 89 → 81, −8 (od −20 do +4) | 1 → 2, +1 | 99% → 98% |
+| razem | 421 → 428, +7 (od −15 do +30) | 113 → 102, −11 (od −32 do +9) | 79% → 81% |
+
+Fałszywych alarmów w dzień nie ubyło (52 → 50), więc to nie liczba dziennych
+lekcji je dodała. Mniej jest tylko wieczornych głazów i lisów; nocą ludzi
+znajduje się trochę mniej. Wszystko poza wieczorem mieści się w granicach
+przypadku, a nauka każdej kamery trwałaby półtora raza dłużej. Lekcje zostają
+jak w turze 12. Liczby są w `docs/teren_pomiary_wiecej_lekcji.json`.
+
 ## Filmy
 
 - **Z widoku trzeciej osoby** (`film.film`): samolot z tyłu nad doliną.
@@ -878,8 +905,10 @@ są w `docs/teren_pomiary_noc.json`.
 
 ## Co dalej
 
-- Noc, świt i wieczór działają (tury 11, 12). Do sprawdzenia: więcej dni
-  lekcji w ogóle, żeby dzień nie płacił za noc (fałszywe alarmy w dzień +16).
+- Noc, świt i wieczór działają (tury 11, 12). W dzień fałszywych alarmów jest
+  o 16 więcej niż przed turą 12, i nie z braku dziennych lekcji (tura 13).
+  Do sprawdzenia: czy dodają je nocne lekcje (zimne tło uczy, że każda ciepła
+  plama to człowiek) i czy pomoże osobny przedział w mózgu na noc.
 - W południe ciepłego dnia granicą jest kamera, nie mózg (tury 6, 10, 11).
   Sprawdzić kamerę 384 i to, ile pokrycia kosztuje.
 - Wariant z wyczuciem dnia (84% zgłoszeń to ludzie, 138 znalezionych) jako
