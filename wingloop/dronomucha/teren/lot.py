@@ -616,7 +616,7 @@ def szukaj(
                     def close(c, s=s):
                         return np.hypot(*(c.gdzie[:2] - s.gdzie[:2])) < merge
 
-                    if val <= 0 or any(close(c) for c in candidates):
+                    if val <= W.PROG_SZUKAJ or any(close(c) for c in candidates):
                         continue
                     c = next((c for c in traces if close(c)), None)
                     if c is None:
@@ -673,7 +673,8 @@ def szukaj(
                 if not target.oceny:
                     target.proba = True  # not seen from close: it stays a candidate
                 else:
-                    target.stan = "potwierdzony" if good and np.mean(good) > 0 else "odrzucony"
+                    yes = bool(good) and np.mean(good) > W.PROG_POTWIERDZ
+                    target.stan = "potwierdzony" if yes else "odrzucony"
                 leave()
             if lot.energia > late and phase == "potwierdz":
                 phase = "powrot"

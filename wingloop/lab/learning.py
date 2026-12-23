@@ -111,13 +111,28 @@ class MushroomBody:
         """The sparse KC code for one input: a 0/1 vector with 5% ones."""
         z = (x - self.mean) / self.scale if self.mean is not None else x
         if self.on_off:  # an ON line and an OFF line per input, each rectified
-            drive = self.wiring @ np.concatenate([np.maximum(z, 0.0), np.maximum(-z, 0.0)])
+            lines = np.concatenate([np.maximum(z, 0.0), np.maximum(-z, 0.0)])
         else:
-            drive = self.wiring @ np.abs(z)  # rectified: KCs are excited by deviations
+            lines = np.abs(z)  # rectified: KCs are excited by deviations
+        claws = self._claws()
+        # Each KC sums its few claws: summing them alone is the same drive as the
+        # whole wiring matrix times the lines, and ten to fifty times quicker.
+        drive = lines[claws].sum(axis=1) if claws is not None else self.wiring @ lines
         k = max(1, int(round(self.sparseness * self.n_kc)))
         code = np.zeros(self.n_kc, dtype=np.float32)
         code[np.argpartition(drive, -k)[-k:]] = 1.0
         return code
+
+    def _claws(self):
+        """The lines each KC's claws are on, (n_kc, claws) -- for wiring of ones, the same
+        number to each KC; None for any other wiring."""
+        if getattr(self, "_claws_of", None) is not self.wiring:
+            w = self.wiring
+            counts = (w != 0).sum(axis=1)
+            ok = np.all((w == 0) | (w == 1)) and len(counts) and np.all(counts == counts[0])
+            self._claws_idx = np.nonzero(w)[1].reshape(len(w), -1) if ok else None
+            self._claws_of = w
+        return self._claws_idx
 
     def outputs(self, x: np.ndarray) -> tuple[float, float]:
         code = self.kenyon(x)

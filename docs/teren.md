@@ -889,6 +889,63 @@ znajduje się trochę mniej. Wszystko poza wieczorem mieści się w granicach
 przypadku, a nauka każdej kamery trwałaby półtora raza dłużej. Lekcje zostają
 jak w turze 12. Liczby są w `docs/teren_pomiary_wiecej_lekcji.json`.
 
+## Nauka: większy mózg (grudzień 2026, tura 14)
+
+Najpierw trzy sprawdzenia bez lotów, na zdjęciach z dolin lekcji (nie z
+doliny testowej):
+
+- **Wysokość słońca jako ósma cecha:** gorzej wszędzie, nocą z wysoka AUC
+  spada z 0,940 do 0,892. Odrzucona.
+- **Czy nocne lekcje psują dzień:** nie. AUC dnia jest takie samo z nimi
+  (0,936) i bez nich (0,935). Nocne lekcje przesuwają tylko punkt pracy:
+  przepuszczają więcej ludzi i więcej innych plam.
+- **Wielkość mózgu:** przegląd liczby komórek Kenyona, pazurów i rzadkości
+  kodu. Najlepiej wypada 8000 komórek przy 7 pazurach i 3% aktywnych: AUC
+  0,956 z wysoka i 0,962 z bliska wobec 0,935 i 0,936 przy 2000. Mniej
+  pazurów (5) albo gęstszy kod (6%) jest gorszy.
+
+Mózg z 8000 komórek przeleciał dwie rundy lotów do nauki i te same 600 lotów
+testowych co w turze 13 (20 obszarów × 3 platformy × 10 dni, T256s). Żeby to
+zmieściło się w czasie, komórka Kenyona sumuje teraz tylko swoje pazury
+zamiast mnożyć całą macierz połączeń (`learning.py`): kod jest co do bitu ten
+sam, a liczy się 10–60 razy szybciej. Mózg z 2000 komórek daje po tej zmianie
+te same wyniki lotów.
+
+**Przy progu zero** duży mózg mówi „nie” dużo częściej:
+
+| pora | znalezieni | fałszywe alarmy |
+| --- | --- | --- |
+| dzień (4 dni) | 149 → 120 | 52 → 14 |
+| świt | 112 → 94 | 33 → 16 |
+| wieczór | 71 → 53 | 27 → 3 |
+| noc | 89 → 82 | 1 → 0 |
+| razem | 421 → 349, −72 (od −95 do −50) | 113 → 33, −80 (od −100 do −61) |
+
+Przeoczony człowiek kosztuje więcej niż fałszywy alarm, więc tak go nie
+przyjmuję. Na dolinach lekcji przy progu zero przepuszcza 73% ludzi z wysoka
+(2000 komórek: 83%) i 61% z bliska (72%). Progi `PROG_SZUKAJ` = −0,004 i
+`PROG_POTWIERDZ` = −0,002 przywracają tam te same odsetki ludzi, a innych plam
+przepuszcza wtedy mniej niż mózg z 2000: z wysoka 6,3% zamiast 7,6%, z bliska
+5,6% zamiast 7,6%.
+
+**Ze skalibrowanymi progami**, te same 600 lotów (95% przedziały, bootstrap po
+lotach):
+
+| pora | znalezieni | fałszywe alarmy | zgłoszenie to człowiek |
+| --- | --- | --- | --- |
+| dzień (4 dni) | 149 → 144, −5 (od −17 do +7) | 52 → 36, −16 (od −31 do −1) | 74% → 80% |
+| świt | 112 → 109, −3 (od −11 do +4) | 33 → 24, −9 (od −19 do +1) | 77% → 82% |
+| wieczór | 71 → 68, −3 (od −11 do +5) | 27 → 7, −20 (od −31 do −10) | 72% → 91% |
+| noc | 89 → 99, +10 (od +1 do +19) | 1 → 0 | 99% → 100% |
+| razem | 421 → 420, −1 (od −21 do +18) | 113 → 67, −46 (od −67 do −25) | 79% → 86% |
+
+Ludzi tyle samo, fałszywych alarmów o 40% mniej, najwięcej wieczorem i w
+dzień. Jedyna strata to upał w południe: 12 → 4 znalezionych (od −14 do −3),
+tam i tak granicą jest kamera. Mózg z 8000 komórek i tymi progami zostaje.
+
+Rundy lotów do nauki T256s w repo są nagrane przy progu zero, przed
+kalibracją. Liczby są w `docs/teren_pomiary_wiekszy_mozg.json`.
+
 ## Filmy
 
 - **Z widoku trzeciej osoby** (`film.film`): samolot z tyłu nad doliną.
@@ -905,10 +962,9 @@ jak w turze 12. Liczby są w `docs/teren_pomiary_wiecej_lekcji.json`.
 
 ## Co dalej
 
-- Noc, świt i wieczór działają (tury 11, 12). W dzień fałszywych alarmów jest
-  o 16 więcej niż przed turą 12, i nie z braku dziennych lekcji (tura 13).
-  Do sprawdzenia: czy dodają je nocne lekcje (zimne tło uczy, że każda ciepła
-  plama to człowiek) i czy pomoże osobny przedział w mózgu na noc.
+- Rundy lotów do nauki T256s nagrać od nowa ze skalibrowanymi progami
+  (tura 14) i nauczyć 384, Lepton 3.5 i MLX90640 na mózgu z 8000 komórek.
+- Upał w południe: duży mózg znajduje 4 ludzi zamiast 12 (tura 14).
 - W południe ciepłego dnia granicą jest kamera, nie mózg (tury 6, 10, 11).
   Sprawdzić kamerę 384 i to, ile pokrycia kosztuje.
 - Wariant z wyczuciem dnia (84% zgłoszeń to ludzie, 138 znalezionych) jako

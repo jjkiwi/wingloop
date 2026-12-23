@@ -20,6 +20,7 @@ brain took for people and flew down to, which pictures picked at random hardly e
 
 from __future__ import annotations
 
+import functools
 from dataclasses import replace
 from pathlib import Path
 
@@ -213,6 +214,20 @@ class _Zapis:
         return self.mozg.ocena(plama)
 
 
+@functools.lru_cache(maxsize=2)
+def _nauczyciel(kamera_nazwa: str, doliny: tuple, runda: int) -> W.Mozg:
+    """The brain round ``runda``'s searches fly with: taught once in each process of the
+    pool, not again for every search."""
+    from ..platformy import KAMERY
+
+    kamera = KAMERY[kamera_nazwa]
+    f, p, _ = lekcje(kamera_nazwa, kamera, progress=None, doliny=doliny)
+    if runda == 1:
+        return W.naucz(f, p)
+    fl, pl = _z_rund(kamera_nazwa, kamera, runda - 1, doliny)
+    return W.naucz(f, p, z_lotow=(fl, pl))
+
+
 def _lot(kamera_nazwa: str, seed: int, doliny=DOLINY, runda: int = 1):
     """(measures, is it a person, what it was, close look?) of every spot judged in one
     search of :func:`loty` -- over a lesson area, on a lesson day. Round ``runda`` flies
@@ -220,7 +235,6 @@ def _lot(kamera_nazwa: str, seed: int, doliny=DOLINY, runda: int = 1):
     from ..platformy import KAMERY, PLATFORMY
 
     kamera = KAMERY[kamera_nazwa]
-    f, p, _ = lekcje(kamera_nazwa, kamera, progress=None, doliny=doliny)
     rng = np.random.default_rng(5000 + seed)
     t = T.dolina(seed=doliny[seed % len(doliny)])
     pg = pogoda_lekcji(rng)
@@ -228,12 +242,7 @@ def _lot(kamera_nazwa: str, seed: int, doliny=DOLINY, runda: int = 1):
     gt = t.temperatura(pg, seed=seed)
     log = []
     plat = PLATFORMY["samolot" if seed - (runda - 1) * LOTY < SAMOLOTEM else "vtol"]
-    if runda == 1:
-        teacher = W.naucz(f, p)
-    else:
-        fl, pl = _z_rund(kamera_nazwa, kamera, runda - 1, doliny)
-        teacher = W.naucz(f, p, z_lotow=(fl, pl))
-    brain = _Zapis(teacher, log)
+    brain = _Zapis(_nauczyciel(kamera_nazwa, tuple(doliny), runda), log)
     LOT.szukaj(
         plat, kamera, t, gt, area, brain, agl=WYSOKOSC_LOTOW, seed=seed, powietrze=pg.powietrze
     )
@@ -279,6 +288,7 @@ def loty(
             str(WYSOKOSC_LOTOW),
             str(TLO_Z_LOTOW),
             str(W.BLISKO),
+            str(W.KOMORKI),
         ]
         + ([] if runda == 1 else [f"runda{runda}", str(LOTY)])
     )

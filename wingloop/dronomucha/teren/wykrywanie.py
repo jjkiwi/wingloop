@@ -131,6 +131,19 @@ def kod(cechy, gain: int = 4) -> np.ndarray:
     return lines[0] if np.ndim(cechy) == 1 else lines
 
 
+#: Kenyon cells of each compartment. 8000, not the 2000 of one side of a fly's
+#: mushroom body: on pictures of the lesson valleys a brain of 8000 ranked a person under
+#: a fox, a chamois or a boulder seen close up two times in five less often (tura 14).
+KOMORKI = 8000
+
+#: A spot is worth a second look when the search brain rates it above
+#: PROG_SZUKAJ, and a candidate is a person when its close looks average above
+#: PROG_POTWIERDZ. The bigger brain says "no" more often than 2000 cells did;
+#: these let through as many people of the lesson valleys as 2000 cells did at
+#: zero (tura 14).
+PROG_SZUKAJ = -0.004
+PROG_POTWIERDZ = -0.002
+
 #: Spots seen with a pixel under this, m -- from below about 70 m with the T256s -- are
 #: what the second compartment (:attr:`Mozg.z_bliska`) learns on.
 BLISKO = 0.2
@@ -175,7 +188,7 @@ def naucz(
     cechy, ludzie = np.asarray(cechy, dtype=float), np.asarray(ludzie, bool)
     X = kod(cechy, gain)
     kinds = np.where(ludzie, "czlowiek", "inne")
-    mb = MushroomBody(X.shape[1], seed=seed, on_off=True, sparseness=0.03)
+    mb = MushroomBody(X.shape[1], n_kc=KOMORKI, seed=seed, on_off=True, sparseness=0.03)
     teach(mb, X, kinds, {"czlowiek": 1.0, "inne": -1.0}, aim=0.3, epochs=3, seed=seed)
     close = None
     if blisko is not None and len(cechy):
