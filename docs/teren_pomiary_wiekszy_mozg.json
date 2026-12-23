@@ -1,5 +1,5 @@
 {
- "opis": "Tura 14: mozg 8000 komorek Kenyona zamiast 2000. T256s, 20 obszarow x 3 platformy x 10 dni, te same 600 lotow testowych. 'prog_zero': progi 0 jak dotad; 'progi_skalibrowane': PROG_SZUKAJ -0.004, PROG_POTWIERDZ -0.002 dobrane na dolinach lekcji. dz/df: roznica znalezionych/falszywych z 95% przedzialem (bootstrap po lotach).",
+ "opis": "Tura 14: mozg 8000 komorek Kenyona zamiast 2000. T256s, 20 obszarow x 3 platformy x 10 dni, te same 600 lotow testowych. 'prog_zero': progi 0 jak dotad; 'progi_skalibrowane': PROG_SZUKAJ -0.004, PROG_POTWIERDZ -0.002 dobrane na dolinach lekcji. dz/df: roznica znalezionych/falszywych z 95% przedzialem (bootstrap po lotach). 'rundy_z_progami': rundy lotow do nauki nagrane od nowa juz ze skalibrowanymi progami (tak jak liczy kod).",
  "offline_doliny_lekcji": {
   "daleko": {
    "2000_prog0": {
@@ -811,6 +811,395 @@
     -46,
     -67.0,
     -25.0
+   ]
+  }
+ },
+ "rundy_z_progami": {
+  "jesien": {
+   "baza": {
+    "zn": 63,
+    "fa": 22,
+    "rodz": {
+     "glaz": 14,
+     "tlo": 1,
+     "kozica": 4,
+     "lis": 3
+    }
+   },
+   "po14c": {
+    "zn": 64,
+    "fa": 16,
+    "rodz": {
+     "glaz": 14,
+     "tlo": 1,
+     "lis": 1
+    }
+   },
+   "dz": [
+    1,
+    -4.0,
+    6.0
+   ],
+   "df": [
+    -6,
+    -12.0,
+    0.0
+   ]
+  },
+  "mroz": {
+   "baza": {
+    "zn": 60,
+    "fa": 11,
+    "rodz": {
+     "kozica": 2,
+     "glaz": 7,
+     "lis": 2
+    }
+   },
+   "po14c": {
+    "zn": 62,
+    "fa": 6,
+    "rodz": {
+     "glaz": 6
+    }
+   },
+   "dz": [
+    2,
+    -4.0,
+    7.0
+   ],
+   "df": [
+    -5,
+    -12.0,
+    1.0
+   ]
+  },
+  "lato": {
+   "baza": {
+    "zn": 14,
+    "fa": 14,
+    "rodz": {
+     "lis": 5,
+     "tlo": 4,
+     "glaz": 4,
+     "kozica": 1
+    }
+   },
+   "po14c": {
+    "zn": 14,
+    "fa": 11,
+    "rodz": {
+     "lis": 4,
+     "tlo": 6,
+     "glaz": 1
+    }
+   },
+   "dz": [
+    0,
+    -6.0,
+    6.0
+   ],
+   "df": [
+    -3,
+    -12.0,
+    5.0
+   ]
+  },
+  "upal": {
+   "baza": {
+    "zn": 12,
+    "fa": 5,
+    "rodz": {
+     "tlo": 3,
+     "kozica": 1,
+     "lis": 1
+    }
+   },
+   "po14c": {
+    "zn": 4,
+    "fa": 5,
+    "rodz": {
+     "tlo": 3,
+     "lis": 2
+    }
+   },
+   "dz": [
+    -8,
+    -14.0,
+    -3.0
+   ],
+   "df": [
+    0,
+    -6.0,
+    6.0
+   ]
+  },
+  "lato_rano": {
+   "baza": {
+    "zn": 57,
+    "fa": 16,
+    "rodz": {
+     "glaz": 12,
+     "tlo": 2,
+     "kozica": 1,
+     "lis": 1
+    }
+   },
+   "po14c": {
+    "zn": 57,
+    "fa": 18,
+    "rodz": {
+     "glaz": 16,
+     "lis": 1,
+     "tlo": 1
+    }
+   },
+   "dz": [
+    0,
+    -5.0,
+    5.0
+   ],
+   "df": [
+    2,
+    -6.0,
+    10.0
+   ]
+  },
+  "upal_rano": {
+   "baza": {
+    "zn": 55,
+    "fa": 17,
+    "rodz": {
+     "glaz": 10,
+     "lis": 2,
+     "kozica": 5
+    }
+   },
+   "po14c": {
+    "zn": 55,
+    "fa": 15,
+    "rodz": {
+     "glaz": 12,
+     "lis": 2,
+     "kozica": 1
+    }
+   },
+   "dz": [
+    0,
+    -6.0,
+    5.0
+   ],
+   "df": [
+    -2,
+    -11.0,
+    7.0
+   ]
+  },
+  "lato_wieczor": {
+   "baza": {
+    "zn": 36,
+    "fa": 15,
+    "rodz": {
+     "kozica": 5,
+     "lis": 7,
+     "glaz": 3
+    }
+   },
+   "po14c": {
+    "zn": 36,
+    "fa": 6,
+    "rodz": {
+     "glaz": 6
+    }
+   },
+   "dz": [
+    0,
+    -7.0,
+    7.0
+   ],
+   "df": [
+    -9,
+    -18.0,
+    -1.0
+   ]
+  },
+  "upal_wieczor": {
+   "baza": {
+    "zn": 35,
+    "fa": 12,
+    "rodz": {
+     "kozica": 3,
+     "glaz": 2,
+     "tlo": 4,
+     "lis": 3
+    }
+   },
+   "po14c": {
+    "zn": 37,
+    "fa": 7,
+    "rodz": {
+     "tlo": 1,
+     "glaz": 5,
+     "lis": 1
+    }
+   },
+   "dz": [
+    2,
+    -2.0,
+    6.0
+   ],
+   "df": [
+    -5,
+    -13.0,
+    2.0
+   ]
+  },
+  "lato_noc": {
+   "baza": {
+    "zn": 52,
+    "fa": 1,
+    "rodz": {
+     "kozica": 1
+    }
+   },
+   "po14c": {
+    "zn": 57,
+    "fa": 0,
+    "rodz": {}
+   },
+   "dz": [
+    5,
+    0.0,
+    10.0
+   ],
+   "df": [
+    -1,
+    -3.0,
+    0.0
+   ]
+  },
+  "upal_noc": {
+   "baza": {
+    "zn": 37,
+    "fa": 0,
+    "rodz": {}
+   },
+   "po14c": {
+    "zn": 44,
+    "fa": 1,
+    "rodz": {
+     "kozica": 1
+    }
+   },
+   "dz": [
+    7,
+    -1.0,
+    15.0
+   ],
+   "df": [
+    1,
+    0.0,
+    3.0
+   ]
+  },
+  "_dzien": {
+   "zn": [
+    149,
+    144
+   ],
+   "fa": [
+    52,
+    38
+   ],
+   "dz": [
+    -5,
+    -16.02499999999999,
+    6.0
+   ],
+   "df": [
+    -14,
+    -28.0,
+    0.0
+   ]
+  },
+  "_swit": {
+   "zn": [
+    112,
+    112
+   ],
+   "fa": [
+    33,
+    33
+   ],
+   "dz": [
+    0,
+    -8.0,
+    8.0
+   ],
+   "df": [
+    0,
+    -12.024999999999991,
+    12.0
+   ]
+  },
+  "_wieczor": {
+   "zn": [
+    71,
+    73
+   ],
+   "fa": [
+    27,
+    13
+   ],
+   "dz": [
+    2,
+    -6.0,
+    10.0
+   ],
+   "df": [
+    -14,
+    -26.0,
+    -3.0
+   ]
+  },
+  "_noc": {
+   "zn": [
+    89,
+    101
+   ],
+   "fa": [
+    1,
+    1
+   ],
+   "dz": [
+    12,
+    2.0,
+    22.0
+   ],
+   "df": [
+    0,
+    -3.0,
+    3.0
+   ]
+  },
+  "_wszystko": {
+   "zn": [
+    421,
+    430
+   ],
+   "fa": [
+    113,
+    85
+   ],
+   "dz": [
+    9,
+    -10.0,
+    28.0
+   ],
+   "df": [
+    -28,
+    -50.0,
+    -7.0
    ]
   }
  }

@@ -289,6 +289,8 @@ def loty(
             str(TLO_Z_LOTOW),
             str(W.BLISKO),
             str(W.KOMORKI),
+            str(W.PROG_SZUKAJ),
+            str(W.PROG_POTWIERDZ),
         ]
         + ([] if runda == 1 else [f"runda{runda}", str(LOTY)])
     )

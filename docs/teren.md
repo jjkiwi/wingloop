@@ -943,8 +943,24 @@ Ludzi tyle samo, fałszywych alarmów o 40% mniej, najwięcej wieczorem i w
 dzień. Jedyna strata to upał w południe: 12 → 4 znalezionych (od −14 do −3),
 tam i tak granicą jest kamera. Mózg z 8000 komórek i tymi progami zostaje.
 
-Rundy lotów do nauki T256s w repo są nagrane przy progu zero, przed
-kalibracją. Liczby są w `docs/teren_pomiary_wiekszy_mozg.json`.
+Te rundy lotów do nauki leciały jeszcze przy progu zero. Nagrane od nowa ze
+skalibrowanymi progami, tak jak liczy kod (te same 600 lotów, w porównaniu z
+mózgiem z 2000 komórek):
+
+| pora | znalezieni | fałszywe alarmy | zgłoszenie to człowiek |
+| --- | --- | --- | --- |
+| dzień (4 dni) | 149 → 144, −5 (od −16 do +6) | 52 → 38, −14 (od −28 do 0) | 74% → 79% |
+| świt | 112 → 112, 0 (od −8 do +8) | 33 → 33, 0 (od −12 do +12) | 77% → 77% |
+| wieczór | 71 → 73, +2 (od −6 do +10) | 27 → 13, −14 (od −26 do −3) | 72% → 85% |
+| noc | 89 → 101, +12 (od +2 do +22) | 1 → 1 | 99% → 99% |
+| razem | 421 → 430, +9 (od −10 do +28) | 113 → 85, −28 (od −50 do −7) | 79% → 83% |
+
+Wobec rund przy progu zero to o 10 znalezionych więcej (od 0 do +20) i o 18
+fałszywych alarmów więcej (od +6 do +31), głównie o świcie: w rundach mózg
+bierze więcej plam za ludzi i uczy się przepuszczać więcej. Zostają rundy z
+progami, bo przeoczony człowiek kosztuje więcej, a kod nie potrzebuje
+osobnego progu dla lotów do nauki. Liczby są w
+`docs/teren_pomiary_wiekszy_mozg.json`.
 
 ## Filmy
 
@@ -962,8 +978,8 @@ kalibracją. Liczby są w `docs/teren_pomiary_wiekszy_mozg.json`.
 
 ## Co dalej
 
-- Rundy lotów do nauki T256s nagrać od nowa ze skalibrowanymi progami
-  (tura 14) i nauczyć 384, Lepton 3.5 i MLX90640 na mózgu z 8000 komórek.
+- Świt: z dużym mózgiem tyle samo fałszywych alarmów co z małym (33), prawie
+  same głazy (tura 14).
 - Upał w południe: duży mózg znajduje 4 ludzi zamiast 12 (tura 14).
 - W południe ciepłego dnia granicą jest kamera, nie mózg (tury 6, 10, 11).
   Sprawdzić kamerę 384 i to, ile pokrycia kosztuje.
